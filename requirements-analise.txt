@@ -1,0 +1,10 @@
+numpy
+pandas
+scipy
+matplotlib
+requests
+skyfield
+sgp4
+statsmodels
+reportlab
+openpyxl

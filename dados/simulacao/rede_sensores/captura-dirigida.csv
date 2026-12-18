@@ -1,0 +1,13 @@
+caso,elevacao_torre,elevacao_sensor,torre_rx_dBm,sensor_rx_dBm,delta_rx_sensor_menos_torre_dB,sensor_inicio_rel_s,fase_torre,captura,torre_resultado,sensor_resultado
+sensor forte,21,86,-129.59806024784407,-120.80295772680113,8.79510252104295,0.0,preambulo,True,preambulo,recebido
+sensor forte,21,86,-129.59806024784407,-120.80295772680113,8.79510252104295,0.0,preambulo,False,preambulo,preambulo
+sensor forte,21,86,-129.59806024784407,-120.80295772680113,8.79510252104295,0.5,quadro,True,sobreposicao,recebido
+sensor forte,21,86,-129.59806024784407,-120.80295772680113,8.79510252104295,0.5,quadro,False,sobreposicao,preambulo
+sensor forte,21,86,-129.59806024784407,-120.80295772680113,8.79510252104295,1.25,quadro,True,sobreposicao,recebido
+sensor forte,21,86,-129.59806024784407,-120.80295772680113,8.79510252104295,1.25,quadro,False,sobreposicao,preambulo
+torre forte,86,21,-117.90295772680113,-132.49806024784408,-14.595102521042946,0.0,preambulo,True,recebido,preambulo
+torre forte,86,21,-117.90295772680113,-132.49806024784408,-14.595102521042946,0.0,preambulo,False,preambulo,preambulo
+torre forte,86,21,-117.90295772680113,-132.49806024784408,-14.595102521042946,0.5,quadro,True,recebido,preambulo
+torre forte,86,21,-117.90295772680113,-132.49806024784408,-14.595102521042946,0.5,quadro,False,sobreposicao,preambulo
+torre forte,86,21,-117.90295772680113,-132.49806024784408,-14.595102521042946,1.25,quadro,True,recebido,preambulo
+torre forte,86,21,-117.90295772680113,-132.49806024784408,-14.595102521042946,1.25,quadro,False,sobreposicao,preambulo

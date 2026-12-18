@@ -1,0 +1,94 @@
+diff --git a/libloragw/src/loragw_spi.c b/libloragw/src/loragw_spi.c
+index 94231b7..93f06cd 100644
+--- a/libloragw/src/loragw_spi.c
++++ b/libloragw/src/loragw_spi.c
+@@ -52,7 +52,7 @@ License: Revised BSD License, see LICENSE.TXT file include in the project
+ #define READ_ACCESS     0x00
+ #define WRITE_ACCESS    0x80
+ 
+-#define LGW_BURST_CHUNK     1024
++#define LGW_BURST_CHUNK     64
+ 
+ /* -------------------------------------------------------------------------- */
+ /* --- PUBLIC FUNCTIONS DEFINITION ------------------------------------------ */
+diff --git a/packet_forwarder/global_conf.json.sx1250.EU868 b/packet_forwarder/global_conf.json.sx1250.EU868
+index 063c931..8dee66c 100644
+--- a/packet_forwarder/global_conf.json.sx1250.EU868
++++ b/packet_forwarder/global_conf.json.sx1250.EU868
+@@ -88,11 +88,11 @@
+     },
+ 
+     "gateway_conf": {
+-        "gateway_ID": "AA555A0000000000",
++        "gateway_ID": "0102030405060708",
+         /* change with default server address/ports */
+-        "server_address": "localhost",
+-        "serv_port_up": 1730,
+-        "serv_port_down": 1730,
++        "server_address": "127.0.0.1",
++        "serv_port_up": 1700,
++        "serv_port_down": 1700,
+         /* adjust the following parameters for your network */
+         "keepalive_interval": 10,
+         "stat_interval": 30,
+@@ -102,13 +102,13 @@
+         "forward_crc_error": false,
+         "forward_crc_disabled": false,
+         /* GPS configuration */
+-        "gps_tty_path": "/dev/ttyS0",
++        "gps_tty_path": "/dev/ttyAMA0",
+         /* GPS reference coordinates */
+         "ref_latitude": 0.0,
+         "ref_longitude": 0.0,
+         "ref_altitude": 0,
+         /* Beaconing parameters */
+-        "beacon_period": 0,
++        "beacon_period": 128,
+         "beacon_freq_hz": 869525000,
+         "beacon_datarate": 9,
+         "beacon_bw_hz": 125000,
+diff --git a/packet_forwarder/src/lora_pkt_fwd.c b/packet_forwarder/src/lora_pkt_fwd.c
+index 53661de..b4571b5 100644
+--- a/packet_forwarder/src/lora_pkt_fwd.c
++++ b/packet_forwarder/src/lora_pkt_fwd.c
+@@ -3345,7 +3345,39 @@ static void gps_process_sync(void) {
+ 
+     /* get GPS time for synchronization */
+     if (i != LGW_GPS_SUCCESS) {
+-        MSG("WARNING: [gps] could not get GPS time from GPS\n");
++        uint32_t inst_tstamp;
++
++        if (clock_gettime(CLOCK_REALTIME, &utc) != 0) {
++            MSG("WARNING: [gps] could not read Linux CLOCK_REALTIME\\n");
++            return;
++        }
++
++        gps_time = utc;
++        gps_time.tv_sec -= UNIX_GPS_EPOCH_OFFSET;
++
++        pthread_mutex_lock(&mx_concent);
++        i = lgw_get_instcnt(&inst_tstamp);
++        pthread_mutex_unlock(&mx_concent);
++        if (i != LGW_HAL_SUCCESS) {
++            MSG("WARNING: [gps] failed to read concentrator instant timestamp\\n");
++            return;
++        }
++
++        pthread_mutex_lock(&mx_timeref);
++        time_reference_gps.systime = time(NULL);
++        time_reference_gps.count_us = inst_tstamp;
++        time_reference_gps.utc = utc;
++        time_reference_gps.gps = gps_time;
++        time_reference_gps.xtal_err = 1.0;
++        gps_ref_valid = true;
++        pthread_mutex_unlock(&mx_timeref);
++
++        pthread_mutex_lock(&mx_xcorr);
++        xtal_correct = 1.0;
++        xtal_correct_ok = true;
++        pthread_mutex_unlock(&mx_xcorr);
++
++        MSG("WARNING: [gps] using Linux CLOCK_REALTIME as fake GPS time reference\\n");
+         return;
+     }
+ 

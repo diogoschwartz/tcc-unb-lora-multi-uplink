@@ -1,0 +1,30 @@
+{
+  "versao": "coordenacao-v2-1.0",
+  "semente": 20261127,
+  "replicas": 3,
+  "epoch": "2027-01-01T00:00:00Z",
+  "fim_exclusivo": "2027-01-31T00:00:00Z",
+  "radio": "SGP4/WGS72; sensores WGS84; mesma geometria NEWSim",
+  "protecao": "PT",
+  "clock_ppm": [
+    0,
+    20,
+    50
+  ],
+  "hipoteses": {
+    "erro_orbital_s_por_dia": 5,
+    "sincronismo_S3_s": 3600,
+    "beacon_923_3_EIRP_dBm": 29.2,
+    "beacon_sens_dBm": [
+      -132,
+      -134
+    ],
+    "ciclo_s": 60,
+    "reserva_aviso_s": 12,
+    "torres_PT_s": 12,
+    "sensores_PT_s": 36,
+    "captura_dB": 6,
+    "reserva_dB": 3,
+    "escolha_piloto_nativa_semente_incremento": 81
+  }
+}

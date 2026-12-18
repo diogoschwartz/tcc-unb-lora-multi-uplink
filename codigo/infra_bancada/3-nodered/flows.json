@@ -1,0 +1,1333 @@
+[
+    {
+        "id": "cs_uibase1",
+        "type": "ui-base",
+        "name": "Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "showPathInSidebar": true,
+        "showPageTitle": true
+    },
+    {
+        "id": "cs_uitheme1",
+        "type": "ui-theme",
+        "name": "Tema padrão",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "ex_broker",
+        "type": "mqtt-broker",
+        "name": "Mosquitto (Experimento)",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "closeTopic": "",
+        "willTopic": ""
+    },
+    {
+        "id": "ex_tab",
+        "type": "tab",
+        "label": "Experimento Doppler",
+        "disabled": false,
+        "info": "Painel simplificado /dashboard/experimento: telecomandos FPort 10, contador entre pacotes, testes rotulados (ex.: \"Teste Doppler 3.4\") gravados no banco PostgreSQL doppler_study.\nFonte: ~/experimento (build_flow.py + src/)."
+    },
+    {
+        "id": "ex_pg",
+        "type": "postgreSQLConfig",
+        "name": "doppler_study (Postgres)",
+        "host": "127.0.0.1",
+        "hostFieldType": "str",
+        "port": 5432,
+        "portFieldType": "num",
+        "database": "doppler_study",
+        "databaseFieldType": "str",
+        "ssl": false,
+        "sslFieldType": "bool",
+        "applicationName": "node-red-experimento",
+        "applicationNameType": "str",
+        "max": 10,
+        "maxFieldType": "num",
+        "idle": 1000,
+        "idleFieldType": "num",
+        "connectionTimeout": 10000,
+        "connectionTimeoutFieldType": "num",
+        "userFieldType": "env",
+        "passwordFieldType": "env",
+        "userEnv": "POSTGRES_USER",
+        "passwordEnv": "POSTGRES_PASSWORD"
+    },
+    {
+        "id": "ex_page",
+        "type": "ui-page",
+        "name": "Experimento",
+        "ui": "cs_uibase1",
+        "path": "/experimento",
+        "icon": "radio-tower",
+        "layout": "grid",
+        "theme": "cs_uitheme1",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 3,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "ex_g_cfg",
+        "type": "ui-group",
+        "name": "1 · Configurar transmissor",
+        "page": "ex_page",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default"
+    },
+    {
+        "id": "ex_g_live",
+        "type": "ui-group",
+        "name": "2 · Recepção ao vivo",
+        "page": "ex_page",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default"
+    },
+    {
+        "id": "ex_g_test",
+        "type": "ui-group",
+        "name": "3 · Teste / Doppler",
+        "page": "ex_page",
+        "width": "4",
+        "height": "1",
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default"
+    },
+    {
+        "id": "ex_g_runs",
+        "type": "ui-group",
+        "name": "4 · Testes gravados e exportação",
+        "page": "ex_page",
+        "width": "8",
+        "height": "1",
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default"
+    },
+    {
+        "id": "ex_g_maint",
+        "type": "ui-group",
+        "name": "5 · Manutenção / limpeza",
+        "page": "ex_page",
+        "width": "12",
+        "height": "1",
+        "order": 5,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default"
+    },
+    {
+        "id": "ex_tpl_cfg",
+        "type": "ui-template",
+        "group": "ex_g_cfg",
+        "page": "",
+        "ui": "",
+        "name": "Configurar transmissor",
+        "order": 1,
+        "width": "6",
+        "height": "0",
+        "head": "",
+        "format": "<template>\n  <div class=\"xc\">\n    <div class=\"xc-hint\">Device <b>{{ st.devEui || '—' }}</b> · telecomando FPort 10 · downlink confirmado</div>\n    <table class=\"xc-form\">\n      <thead><tr><th></th><th>Parâmetro</th><th>Novo valor</th><th>Atual no device</th></tr></thead>\n      <tbody>\n        <tr>\n          <td><input type=\"checkbox\" v-model=\"f.interval_s.send\"></td>\n          <td>Intervalo entre uplinks (s)<div class=\"xc-small\">5 a 3600</div></td>\n          <td><input class=\"xc-in\" type=\"number\" min=\"5\" max=\"3600\" step=\"1\" v-model.number=\"f.interval_s.value\" @input=\"f.interval_s.send = true\"></td>\n          <td>{{ show(cfg.interval_s, ' s') }}<div class=\"xc-src\" :class=\"srcCls('interval_s')\">{{ srcTxt('interval_s') }}</div></td>\n        </tr>\n        <tr>\n          <td><input type=\"checkbox\" v-model=\"f.dr.send\"></td>\n          <td>Data Rate<div class=\"xc-small\">só com ADR OFF</div></td>\n          <td><select class=\"xc-in\" v-model.number=\"f.dr.value\" @change=\"f.dr.send = true\">\n            <option v-for=\"o in drOpts\" :key=\"o.v\" :value=\"o.v\">{{ o.l }}</option></select></td>\n          <td>{{ cfg.dr != null ? 'DR' + cfg.dr : '—' }}<div class=\"xc-src\" :class=\"srcCls('dr')\">{{ srcTxt('dr') }}</div></td>\n        </tr>\n        <tr>\n          <td><input type=\"checkbox\" v-model=\"f.tx_power.send\"></td>\n          <td>TX Power (0 = máx … 7 = mín)</td>\n          <td><select class=\"xc-in\" v-model.number=\"f.tx_power.value\" @change=\"f.tx_power.send = true\">\n            <option v-for=\"n in 8\" :key=\"n\" :value=\"n - 1\">{{ n - 1 }}</option></select></td>\n          <td>{{ show(cfg.tx_power) }}<div class=\"xc-src\" :class=\"srcCls('tx_power')\">{{ srcTxt('tx_power') }}</div></td>\n        </tr>\n        <tr>\n          <td><input type=\"checkbox\" v-model=\"f.adr.send\"></td>\n          <td>ADR</td>\n          <td><select class=\"xc-in\" v-model=\"f.adr.value\" @change=\"f.adr.send = true\">\n            <option :value=\"false\">OFF</option><option :value=\"true\">ON</option></select></td>\n          <td>{{ onoff(cfg.adr) }}<div class=\"xc-src\" :class=\"srcCls('adr')\">{{ srcTxt('adr') }}</div></td>\n        </tr>\n        <tr>\n          <td><input type=\"checkbox\" v-model=\"f.confirmed.send\"></td>\n          <td>Uplinks confirmados</td>\n          <td><select class=\"xc-in\" v-model=\"f.confirmed.value\" @change=\"f.confirmed.send = true\">\n            <option :value=\"false\">OFF</option><option :value=\"true\">ON</option></select></td>\n          <td>{{ onoff(cfg.confirmed) }}<div class=\"xc-src\" :class=\"srcCls('confirmed')\">{{ srcTxt('confirmed') }}</div></td>\n        </tr>\n        <tr>\n          <td><input type=\"checkbox\" v-model=\"f.channel.send\"></td>\n          <td>Canal de uplink (868 MHz)<div class=\"xc-small\">volátil: um reinício volta ao hopping · o E77 precisa ouvir o downlink direto do gateway</div></td>\n          <td><select class=\"xc-in\" v-model.number=\"f.channel.value\" @change=\"f.channel.send = true\">\n            <option v-for=\"o in chOpts\" :key=\"o.v\" :value=\"o.v\">{{ o.l }}</option></select></td>\n          <td>{{ chanTxt }}<div class=\"xc-src\" :class=\"srcCls('channel')\">{{ srcTxt('channel') }}</div></td>\n        </tr>\n        <tr class=\"xc-ro\">\n          <td></td>\n          <td>NbTrans<div class=\"xc-small\">repetições do uplink · só leitura (vem do report)</div></td>\n          <td class=\"xc-small\">—</td>\n          <td>{{ show(cfg.nb_trans) }}<div class=\"xc-src\" :class=\"srcCls('nb_trans')\">{{ srcTxt('nb_trans') }}</div></td>\n        </tr>\n        <tr class=\"xc-ro\">\n          <td></td>\n          <td>Janela RX máxima<div class=\"xc-small\">só leitura (vem do report, esperado 100 ms)</div></td>\n          <td class=\"xc-small\">—</td>\n          <td>{{ show(cfg.rx_max_ms, ' ms') }}<div class=\"xc-src\" :class=\"srcCls('rx_max_ms')\">{{ srcTxt('rx_max_ms') }}</div></td>\n        </tr>\n      </tbody>\n    </table>\n    <div class=\"xc-actions\">\n      <button class=\"xc-btn xc-primary\" @click=\"submit\" :disabled=\"nSel === 0\">📤 Enviar configuração ({{ nSel }})</button>\n      <button class=\"xc-btn\" @click=\"loadCurrent\">↺ Valores atuais</button>\n    </div>\n    <div class=\"xc-note\" v-if=\"nSel > 1\">Os comandos são enviados um por vez: cada um espera o report do anterior (~1–2 uplinks por comando).</div>\n    <div class=\"xc-err\" v-if=\"st.error\">⚠️ {{ st.error }}</div>\n\n    <div v-if=\"batch.length\" class=\"xc-banner\" :class=\"bannerCls\">{{ bannerTxt }}</div>\n    <table class=\"xc-list\" v-if=\"st.cmds && st.cmds.length\">\n      <thead><tr><th>Hora</th><th>Comando</th><th>Status</th></tr></thead>\n      <tbody>\n        <tr v-for=\"c in st.cmds\" :key=\"c.id\">\n          <td>{{ hhmmss(c.createdAt) }}</td>\n          <td>{{ c.desc }}<div class=\"xc-mono\">[{{ c.bytes }}]</div></td>\n          <td>\n            <span :class=\"'st-' + c.status\">{{ statusTxt(c) }}</span>\n            <div v-if=\"c.verify === 'pending'\" class=\"xc-small\">🔎 verificando efeito nos próximos uplinks…</div>\n            <div v-else-if=\"c.verify === 'ok'\" class=\"xc-small st-ACKED\">✔ {{ c.verifyNote }}</div>\n            <div v-else-if=\"c.verify === 'fail'\" class=\"xc-small st-NACKED\">⚠ {{ c.verifyNote }}</div>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n    <div class=\"xc-report\" v-if=\"st.lastReport\">\n      📨 Último report do device ({{ hhmmss(st.lastReport.t) }}, fCnt {{ st.lastReport.fcnt }}): {{ st.lastReport.cmd }} → <b>{{ st.lastReport.statusTxt }}</b><br>\n      Configuração no device: <b>{{ st.lastReport.cfgTxt }}</b> · comandos recebidos: {{ st.lastReport.counter }}\n    </div>\n    <div class=\"xc-report\" v-if=\"st.lastBoot\">\n      🔁 Último reinício do E77: {{ hhmmss(st.lastBoot.t) }} (fCnt {{ st.lastBoot.fcnt }}) — depois de ligar, o device envia o mesmo report de partida 3 vezes seguidas; isso é um reinício só.\n    </div>\n    <div class=\"xc-small\" v-if=\"st.lastLog\">Último log do ChirpStack ({{ hhmmss(st.lastLog.t) }}): {{ st.lastLog.level }} {{ st.lastLog.code }} {{ st.lastLog.desc }}</div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      st: { cfg: {}, cmds: [] },\n      loaded: false,\n      f: {\n        interval_s: { send: false, value: 60 },\n        dr: { send: false, value: 5 },\n        tx_power: { send: false, value: 0 },\n        adr: { send: false, value: false },\n        confirmed: { send: false, value: false },\n        channel: { send: false, value: 255 }\n      },\n      chOpts: [\n        { v: 255, l: 'Hopping · 868,1 / 868,3 / 868,5' }, { v: 0, l: 'Fixo · 868,1 MHz' },\n        { v: 1, l: 'Fixo · 868,3 MHz' }, { v: 2, l: 'Fixo · 868,5 MHz' }\n      ],\n      drOpts: [\n        { v: 0, l: 'DR0 · SF12/125k' }, { v: 1, l: 'DR1 · SF11/125k' }, { v: 2, l: 'DR2 · SF10/125k' },\n        { v: 3, l: 'DR3 · SF9/125k' }, { v: 4, l: 'DR4 · SF8/125k' }, { v: 5, l: 'DR5 · SF7/125k' },\n        { v: 6, l: 'DR6 · SF7/250k' }\n      ]\n    }\n  },\n  computed: {\n    cfg() { return this.st.cfg || {} },\n    chanTxt() {\n      const c = this.cfg\n      if (c.channel == null) return '—'\n      return (c.channel === 255 ? 'hopping' : 'fixo ' + (['868,1', '868,3', '868,5'][c.channel] || '?') + ' MHz') +\n        (c.chan_mask != null ? ' · máscara 0x' + Number(c.chan_mask).toString(16).padStart(4, '0') : '')\n    },\n    nSel() { return Object.values(this.f).filter(x => x.send).length },\n    batch() {\n      const c = this.st.cmds || []\n      if (!c.length) return []\n      return c.filter(x => x.batch && x.batch === c[0].batch)\n    },\n    bannerCls() {\n      const b = this.batch\n      if (b.every(x => this.done(x))) return 'ok'\n      if (b.some(x => x.status === 'REJECTED' || x.status === 'MISMATCH' || (x.status === 'NACKED' && x.verify !== 'pending') || x.verify === 'fail')) return 'bad'\n      return 'wait'\n    },\n    bannerTxt() {\n      const b = this.batch\n      const acked = b.filter(x => this.done(x)).length\n      if (this.bannerCls === 'bad') return '❌ Parte da configuração não foi confirmada: veja abaixo e reenvie'\n      if (acked === b.length) {\n        const pend = b.some(x => x.verify === 'pending')\n        const viaPk = b.filter(x => x.status === 'APPLIED').length\n        const viaRep = b.filter(x => x.status === 'REPORTED' || x.reported).length\n        return '✅ Configuração implementada: ' + acked + '/' + b.length + ' comandos' + (viaRep ? ' · ' + viaRep + ' confirmado(s) pelo report do device' : '') + (viaPk ? ' · ' + viaPk + ' pelos pacotes (sem ACK LoRaWAN)' : '') + (pend ? ' · verificando efeito…' : '')\n      }\n      return '⏳ Aguardando device: ' + acked + '/' + b.length + ' confirmados'\n    }\n  },\n  watch: {\n    msg(m) { this.apply(m) }\n  },\n  mounted() { this.apply(this.msg) },\n  methods: {\n    apply(m) {\n      if (!m || !m.payload || !m.payload.cfg) return\n      this.st = m.payload\n      if (!this.loaded) { this.loadCurrent(); this.loaded = true }\n    },\n    loadCurrent() {\n      const c = this.cfg\n      if (c.interval_s != null) this.f.interval_s.value = c.interval_s\n      if (c.dr != null) this.f.dr.value = c.dr\n      if (c.tx_power != null) this.f.tx_power.value = c.tx_power\n      if (c.adr != null) this.f.adr.value = c.adr\n      if (c.confirmed != null) this.f.confirmed.value = c.confirmed\n      if (c.channel != null) this.f.channel.value = c.channel\n      Object.values(this.f).forEach(x => { x.send = false })\n    },\n    submit() {\n      this.send({ topic: 'send_config', payload: { fields: JSON.parse(JSON.stringify(this.f)) } })\n      Object.values(this.f).forEach(x => { x.send = false })\n    },\n    done(x) { return ['ACKED', 'APPLIED', 'REPORTED'].includes(x.status) },\n    srcTxt(k) {\n      const s = (this.st.cfgSrc || {})[k]\n      if (!s) return this.cfg[k] == null ? '' : '≈ origem desconhecida'\n      return { report: '✓ confirmado pelo report · ' + this.hhmmss(s.t), ack: '≈ só pelo ACK, sem report ainda', pacotes: '≈ visto nos pacotes, sem report ainda', restaurado: '≈ do histórico, sem report ainda' }[s.src] || ''\n    },\n    srcCls(k) { const s = (this.st.cfgSrc || {})[k]; return s && s.src === 'report' ? 'xc-src-ok' : 'xc-src-warn' },\n    show(v, u) { return v == null ? '—' : v + (u || '') },\n    onoff(v) { return v == null ? '—' : (v ? 'ON' : 'OFF') },\n    hhmmss(t) { return t ? new Date(t).toLocaleTimeString('pt-BR') : '' },\n    statusTxt(c) {\n      return {\n        WAITING: '⏸ aguardando o comando anterior (envio um por vez)',\n        QUEUED: '⏳ na fila (aguarda próximo uplink)',\n        SENT: '📡 transmitido pelo gateway, aguardando ACK',\n        ACKED: '✅ confirmado pelo device',\n        APPLIED: '✅ aplicado: efeito visto nos pacotes (ACK LoRaWAN não chegou)',\n        REPORTED: '✅ confirmado pelo report do device',\n        REJECTED: '❌ device rejeitou o comando',\n        MISMATCH: '⚠️ device respondeu OK, mas o valor reportado não bate com o pedido',\n        NACKED: c.verify === 'pending' ? '⚠️ sem ACK LoRaWAN, conferindo pelos pacotes…' : (c.command === 'SET_TXPOWER' ? '❓ sem ACK: TX Power não dá para conferir pelos pacotes' : '❌ sem ACK e sem efeito visível: reenviar'),\n        ERROR: '❌ erro'\n      }[c.status] || c.status\n    }\n  }\n}\n</script>\n\n<style>\n.xc { font-size: 14px; width: 100%; }\n.xc-hint, .xc-small, .xc-note { opacity: .75; font-size: 12px; }\n.xc-note { margin-top: 6px; }\n.xc-form, .xc-list { width: 100%; border-collapse: collapse; margin-top: 8px; }\n.xc-form th, .xc-list th { text-align: left; font-size: 12px; opacity: .7; font-weight: 600; padding: 4px; border-bottom: 1px solid rgba(128,128,128,.3); }\n.xc-form td, .xc-list td { padding: 4px; border-bottom: 1px solid rgba(128,128,128,.15); vertical-align: top; }\n.xc-in { width: 100%; padding: 4px 6px; border: 1px solid rgba(128,128,128,.5); border-radius: 4px; background: rgb(var(--v-theme-surface)); color: rgb(var(--v-theme-on-surface)); }\n.xc-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }\n.xc-btn { padding: 8px 14px; border-radius: 6px; border: 1px solid rgba(128,128,128,.5); cursor: pointer; font-weight: 600; background: transparent; color: inherit; }\n.xc-btn:disabled { opacity: .4; cursor: default; }\n.xc-primary { background: rgb(var(--v-theme-primary)); color: #fff; border-color: transparent; }\n.xc-err { margin-top: 8px; color: #c62828; font-weight: 600; }\n.xc-banner { margin-top: 12px; padding: 8px 10px; border-radius: 6px; font-weight: 600; }\n.xc-banner.ok { background: rgba(46,125,50,.12); color: #2e7d32; }\n.xc-banner.wait { background: rgba(237,108,2,.12); color: #b45309; }\n.xc-banner.bad { background: rgba(198,40,40,.12); color: #c62828; }\n.xc-mono { font-family: monospace; font-size: 11px; opacity: .6; }\n.xc-report { margin-top: 10px; padding: 6px 8px; border-left: 3px solid rgb(var(--v-theme-primary)); font-size: 12px; }\n.xc-ro td { opacity: .85; }\n.xc-src { font-size: 11px; margin-top: 2px; } .xc-src-ok { color: #2e7d32; } .xc-src-warn { color: #b45309; }\n.st-ACKED, .st-APPLIED, .st-REPORTED { color: #2e7d32; } .st-NACKED, .st-ERROR, .st-REJECTED, .st-MISMATCH { color: #c62828; } .st-SENT { color: #1565c0; } .st-WAITING { opacity: .7; } .st-QUEUED { color: #b45309; }\n</style>\n",
+        "storeOutMessages": false,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1180,
+        "y": 100,
+        "wires": [
+            [
+                "ex_fn_send_cfg"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_tpl_live",
+        "type": "ui-template",
+        "group": "ex_g_live",
+        "page": "",
+        "ui": "",
+        "name": "Recepção ao vivo",
+        "order": 1,
+        "width": "6",
+        "height": "0",
+        "head": "",
+        "format": "<template>\n  <div class=\"xl\">\n    <div class=\"xl-counter\" :class=\"cls\">{{ elapsedTxt }}</div>\n    <div class=\"xl-sub\">\n      segundos desde o último pacote · {{ st.replay ? 'loop do replay' : 'configurado' }}: <b>{{ st.cfgInterval != null ? st.cfgInterval + ' s' : (st.replay ? 'estimando…' : '—') }}</b>\n      <span v-if=\"st.pendingInterval != null\"> (pendente: {{ st.pendingInterval }} s)</span>\n    </div>\n    <div class=\"xl-bar\" v-if=\"st.cfgInterval\"><div :class=\"cls\" :style=\"{ width: pct + '%' }\"></div></div>\n    <div class=\"xl-run\" v-if=\"st.run\">🔴 Gravando no teste #{{ st.run.id }}: {{ st.run.label }}</div>\n\n    <div class=\"xl-kpis\">\n      <div><span>Último intervalo</span><b>{{ fx(last.gap, 2) }} s</b>\n        <em v-if=\"last.gap != null && st.cfgInterval\">Δ {{ sign(last.gap - st.cfgInterval, 2) }} s ({{ sign(100 * (last.gap - st.cfgInterval) / st.cfgInterval, 1) }} %)</em></div>\n      <div><span>Média ({{ gaps.length }})</span><b>{{ fx(mean, 2) }} s</b><em>σ {{ fx(std, 2) }} s</em></div>\n      <div><span>RSSI / SNR</span><b>{{ fx(last.rssi, 0) }} dBm</b><em>{{ fx(last.snr, 1) }} dB</em></div>\n      <div><span>Último reinício do E77</span><b>{{ bootTxt }}</b><em>{{ st.lastBoot ? (st.lastBoot.idx ? 'último report de partida visto: ' + st.lastBoot.idx + '/3' : 'report de partida') : 'nenhum registrado' }}</em></div>\n      <div><span>Tipo do último uplink</span><b :class=\"confCls(last.conf)\">{{ confTxt(last.conf) }}</b><em>{{ confSummary }}</em></div>\n      <div><span>Desvio de freq. (foff)</span><b>{{ last.foff != null ? last.foff + ' Hz' : '—' }}</b><em>{{ last.sf ? 'SF' + last.sf : '' }} {{ last.dr != null ? '· DR' + last.dr : '' }}</em></div>\n    </div>\n\n    <div class=\"xl-arr\"><b>Intervalos recebidos (s):</b> [{{ gaps.map(g => g.toFixed(2)).join(', ') }}]</div>\n\n    <div class=\"xl-scroll\">\n      <table class=\"xl-list\">\n        <thead><tr><th>Hora</th><th>fCnt</th><th>Δt (s)</th><th>{{ st.replay ? 'Δ vs loop' : 'Δ vs cfg' }}</th><th>Perd.</th><th>RSSI</th><th>SNR</th><th>Tipo</th><th>SF</th><th>Freq (MHz)</th><th>foff (Hz)</th><th>Teste</th></tr></thead>\n        <tbody>\n          <template v-for=\"r in rows\" :key=\"r.t + '-' + r.fcnt + '-' + (r.kind || '')\">\n          <tr :class=\"{ 'xl-reprow': r.kind === 'report' }\">\n            <td>{{ hhmmss(r.t) }}</td>\n            <td>{{ r.fcnt }}<span v-if=\"r.rep\" class=\"xl-rep\" title=\"repetição do mesmo quadro (NbTrans)\"> rep</span></td>\n            <td>{{ r.kind === 'report' ? 'report' : fx(r.gap, 2) }}</td>\n            <td :class=\"dcls(r)\">{{ r.gap != null && r.cfgInt ? sign(r.gap - r.cfgInt, 2) : '' }}</td>\n            <td :class=\"{ bad: r.lost > 0 }\">{{ r.kind === 'report' ? '' : (r.lost || 0) }}</td>\n            <td>{{ r.rssi }}</td>\n            <td>{{ fx(r.snr, 1) }}</td>\n            <td :class=\"confCls(r.conf)\" :title=\"confTitle(r.conf)\">{{ r.conf === true ? '✓ conf.' : (r.conf === false ? '✗ não conf.' : '—') }}</td>\n            <td>{{ r.sf }}</td>\n            <td>{{ r.freq ? (r.freq / 1e6).toFixed(1) : '' }}</td>\n            <td>{{ r.foff != null ? r.foff : '' }}</td>\n            <td>{{ r.run ? '#' + r.run : '' }}</td>\n          </tr>\n          <tr v-if=\"r.kind === 'report'\" class=\"xl-repdet\">\n            <td colspan=\"12\" :class=\"r.repOk ? '' : 'bad'\">📨 {{ r.repTxt }}</td>\n          </tr>\n          </template>\n        </tbody>\n      </table>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() { return { st: { recent: [] }, offset: 0, nowMs: Date.now(), timer: null } },\n  computed: {\n    rows() { return (this.st.recent || []).slice(-15).reverse() },\n    last() { const r = (this.st.recent || []).filter(x => x.kind !== 'report'); return r.length ? r[r.length - 1] : {} },\n    gaps() { return (this.st.recent || []).filter(r => !r.rep).map(r => r.gap).filter(g => typeof g === 'number').slice(-20) },\n    mean() { const g = this.gaps; return g.length ? g.reduce((a, b) => a + b, 0) / g.length : null },\n    std() {\n      const g = this.gaps; if (g.length < 2) return null\n      const m = this.mean; return Math.sqrt(g.reduce((a, b) => a + (b - m) ** 2, 0) / (g.length - 1))\n    },\n    confSummary() {\n      const r = (this.st.recent || []).filter(x => !x.rep && x.kind !== 'report' && typeof x.conf === 'boolean')\n      const c = r.filter(x => x.conf).length\n      return r.length ? c + ' conf. / ' + (r.length - c) + ' não conf. (últimos ' + r.length + ')' : ''\n    },\n    bootTxt() {\n      if (!this.st.lastBoot) return '—'\n      const s = Math.max(0, Math.floor((this.nowMs + this.offset - this.st.lastBoot.t) / 1000))\n      return 'há ' + (s >= 3600 ? Math.floor(s / 3600) + 'h ' : '') + (s >= 60 ? Math.floor(s / 60) % 60 + 'min ' : '') + s % 60 + 's'\n    },\n    elapsed() { return this.st.lastRxMs ? Math.max(0, (this.nowMs + this.offset - this.st.lastRxMs) / 1000) : null },\n    elapsedTxt() { return this.elapsed == null ? '—' : this.elapsed.toFixed(1) },\n    pct() { return this.st.cfgInterval ? Math.min(100, 100 * this.elapsed / this.st.cfgInterval) : 0 },\n    cls() {\n      const i = this.st.cfgInterval, e = this.elapsed\n      if (!i || e == null) return ''\n      if (e <= i * 1.1 + 0.5) return 'ok'\n      if (e <= i * 2) return 'warn'\n      return 'late'\n    }\n  },\n  watch: { msg(m) { this.apply(m) } },\n  mounted() {\n    this.apply(this.msg)\n    this.timer = setInterval(() => { this.nowMs = Date.now() }, 100)\n  },\n  unmounted() { clearInterval(this.timer) },\n  methods: {\n    apply(m) {\n      if (!m || !m.payload || !('recent' in m.payload)) return\n      this.st = m.payload\n      this.offset = m.payload.serverNow - Date.now()\n    },\n    confTxt(c) { return c === true ? '✓ Confirmado' : (c === false ? '✗ Não confirmado' : '—') },\n    confCls(c) { return c === true ? 'conf-yes' : (c === false ? 'conf-no' : '') },\n    confTitle(c) { return c === true ? 'Uplink confirmado: o servidor responde com ACK' : (c === false ? 'Uplink não confirmado: sem ACK do servidor' : '') },\n    fx(v, d) { return typeof v === 'number' ? v.toFixed(d) : '—' },\n    sign(v, d) { return (v >= 0 ? '+' : '') + v.toFixed(d) },\n    hhmmss(t) { return new Date(t).toLocaleTimeString('pt-BR') },\n    dcls(r) {\n      if (r.gap == null || !r.cfgInt) return ''\n      const e = Math.abs(r.gap - r.cfgInt)\n      return e <= Math.max(1, 0.1 * r.cfgInt) ? 'good' : 'bad'\n    }\n  }\n}\n</script>\n\n<style>\n.xl { font-size: 14px; width: 100%; }\n.xl-counter { font-size: 56px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; line-height: 1.1; }\n.xl-counter.ok { color: #2e7d32; } .xl-counter.warn { color: #b45309; } .xl-counter.late { color: #c62828; }\n.xl-sub { text-align: center; font-size: 13px; opacity: .8; }\n.xl-bar { height: 6px; background: rgba(128,128,128,.2); border-radius: 3px; margin: 8px 0; overflow: hidden; }\n.xl-bar div { height: 100%; transition: width .1s linear; background: #2e7d32; }\n.xl-bar div.warn { background: #b45309; } .xl-bar div.late { background: #c62828; }\n.xl-run { text-align: center; font-weight: 600; color: #c62828; margin: 4px 0; }\n.xl-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 10px 0; }\n.xl-kpis div { border: 1px solid rgba(128,128,128,.25); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; }\n.xl-kpis span { font-size: 11px; opacity: .7; } .xl-kpis b { font-size: 18px; font-variant-numeric: tabular-nums; } .xl-kpis em { font-size: 12px; font-style: normal; opacity: .75; }\n.xl-arr { font-family: monospace; font-size: 12px; word-break: break-all; margin: 6px 0; }\n.xl-scroll { overflow-x: auto; }\n.xl-list { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }\n.xl-list th { text-align: left; opacity: .7; font-weight: 600; padding: 3px 4px; border-bottom: 1px solid rgba(128,128,128,.3); white-space: nowrap; }\n.xl-list td { padding: 3px 4px; border-bottom: 1px solid rgba(128,128,128,.12); white-space: nowrap; }\n.xl-rep { font-size: 10px; opacity: .6; }\n.xl-reprow { background: rgba(21,101,192,.07); } .xl-repdet td { font-size: 12px; padding-left: 14px; background: rgba(21,101,192,.07); white-space: normal; }\n.conf-yes { color: #2e7d32; font-weight: 600; } .conf-no { color: #b45309; font-weight: 600; }\n.good { color: #2e7d32; } .bad { color: #c62828; font-weight: 600; }\n</style>\n",
+        "storeOutMessages": false,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1180,
+        "y": 180,
+        "wires": [
+            []
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_tpl_test",
+        "type": "ui-template",
+        "group": "ex_g_test",
+        "page": "",
+        "ui": "",
+        "name": "Teste / Doppler",
+        "order": 1,
+        "width": "4",
+        "height": "0",
+        "head": "",
+        "format": "<template>\n  <div class=\"xt\">\n    <label class=\"xt-lbl\">Nome do teste</label>\n    <input class=\"xt-in\" v-model=\"label\" placeholder=\"Teste Doppler 3.4\" :disabled=\"!!run\" @input=\"autoDoppler\">\n    <div class=\"xt-row\">\n      <div><label class=\"xt-lbl\">Doppler aplicado</label>\n        <input class=\"xt-in\" v-model=\"doppler\" placeholder=\"3.4\" :disabled=\"!!run\" @input=\"dopplerTouched = true\"></div>\n      <div><label class=\"xt-lbl\">Unidade</label>\n        <select class=\"xt-in\" v-model=\"unit\" :disabled=\"!!run\"><option>Hz</option><option>kHz</option><option>ppm</option><option>Hz/s</option></select></div>\n    </div>\n    <label class=\"xt-lbl\">Período do loop do replay (s) <span class=\"xt-small\">só para replay com PlutoSDR; vazio = transmissor real</span></label>\n    <input class=\"xt-in\" v-model=\"replay\" placeholder=\"ex.: 4.2\" :disabled=\"!!run\">\n    <label class=\"xt-lbl\">Observações</label>\n    <input class=\"xt-in\" v-model=\"notes\" placeholder=\"ex.: atenuador 30 dB, antena X\" :disabled=\"!!run\">\n\n    <div class=\"xt-cfg\">\n      <label class=\"xt-chk\"><input type=\"checkbox\" v-model=\"applyCfg\" :disabled=\"!!run || !!replay || busy\">\n        Configurar o transmissor antes de iniciar</label>\n      <div v-if=\"replay\" class=\"xt-small\">Modo replay: nenhuma configuração é enviada (E77 desligado).</div>\n      <div v-else-if=\"applyCfg\" class=\"xt-grid4\">\n        <div><label class=\"xt-lbl\">Intervalo (s)</label><input class=\"xt-in\" type=\"number\" min=\"5\" max=\"3600\" v-model.number=\"cfgForm.interval_s\" :disabled=\"!!run || busy\"></div>\n        <div><label class=\"xt-lbl\">Data Rate</label><select class=\"xt-in\" v-model.number=\"cfgForm.dr\" :disabled=\"!!run || busy\">\n          <option v-for=\"d in 7\" :key=\"d\" :value=\"d - 1\">DR{{ d - 1 }} · SF{{ d - 1 === 6 ? '7/250k' : 12 - (d - 1) }}</option></select></div>\n        <div><label class=\"xt-lbl\">TX Power</label><select class=\"xt-in\" v-model.number=\"cfgForm.tx_power\" :disabled=\"!!run || busy\">\n          <option v-for=\"n in 8\" :key=\"n\" :value=\"n - 1\">{{ n - 1 }}</option></select></div>\n        <div><label class=\"xt-lbl\">Confirmados</label><select class=\"xt-in\" v-model=\"cfgForm.confirmed\" :disabled=\"!!run || busy\">\n          <option :value=\"false\">OFF</option><option :value=\"true\">ON</option></select></div>\n      </div>\n      <div v-if=\"applyCfg && !replay\" class=\"xt-small\">Só os valores diferentes do atual do device são enviados; o teste começa depois de todos confirmados.</div>\n    </div>\n\n    <div class=\"xt-actions\">\n      <button class=\"xt-btn xt-primary\" v-if=\"!run && !busy\" @click=\"start\">▶ {{ applyCfg && !replay ? 'Configurar e iniciar teste' : 'Iniciar teste' }}</button>\n      <button class=\"xt-btn xt-stop\" v-else-if=\"busy\" @click=\"send({ topic: 'cancel_start', payload: {} })\">✕ Cancelar início</button>\n      <button class=\"xt-btn xt-stop\" v-else @click=\"stop\">■ Finalizar teste</button>\n    </div>\n    <div v-if=\"st.prep\" class=\"xt-card prep\">\n      <div class=\"xt-title\">⏳ Preparando \"{{ st.prep.label }}\"</div>\n      <div v-if=\"st.prep.total\" class=\"xt-small\">Aplicando configuração: {{ st.prep.done }}/{{ st.prep.total }} confirmados · limite {{ left }}</div>\n      <div v-else class=\"xt-small\">Iniciando…</div>\n      <div v-for=\"i in st.prep.items\" :key=\"i.desc\" class=\"xt-small\">{{ icon(i.status) }} {{ i.desc }}</div>\n    </div>\n    <div class=\"xt-err\" v-if=\"st.error\">⚠️ {{ st.error }}</div>\n\n    <div v-if=\"run\" class=\"xt-card live\">\n      <div class=\"xt-title\">🔴 #{{ run.run_id }} · {{ run.label }}</div>\n      <div class=\"xt-small\">Doppler {{ run.doppler_value ?? '—' }} {{ run.doppler_unit }} · iniciado {{ hhmmss(run.started_at) }} · {{ dur }}<span v-if=\"run.replay_period_s\"> · replay, loop {{ run.replay_period_s }} s</span></div>\n      <div class=\"xt-sg\" v-if=\"st.summary\"><div v-for=\"g in grid(st.summary)\" :key=\"g.k\"><span>{{ g.k }}</span><b>{{ g.v }}</b><em v-if=\"g.e\">{{ g.e }}</em></div></div>\n      <div v-else class=\"xt-small\">Aguardando pacotes…</div>\n    </div>\n    <div v-else-if=\"st.lastFinished\" class=\"xt-card\">\n      <div class=\"xt-title\">Último teste: #{{ st.lastFinished.run_id }} · {{ st.lastFinished.label }}</div>\n      <div class=\"xt-sg\"><div v-for=\"g in grid(st.lastFinished)\" :key=\"g.k\"><span>{{ g.k }}</span><b>{{ g.v }}</b><em v-if=\"g.e\">{{ g.e }}</em></div></div>\n      <a class=\"xt-link\" :href=\"'/experimento/export/run/' + st.lastFinished.run_id\" download>📥 Baixar CSV deste teste</a>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { st: {}, label: '', doppler: '', unit: 'kHz', notes: '', replay: '', applyCfg: true, cfgLoaded: false,\n      cfgForm: { interval_s: 10, dr: 5, tx_power: 2, confirmed: false }, dopplerTouched: false, nowMs: Date.now(), timer: null }\n  },\n  computed: {\n    run() { return this.st.run },\n    busy() { return !!this.st.prep },\n    left() {\n      if (!this.st.prep) return ''\n      const s = Math.max(0, Math.round((this.st.prep.deadline - this.nowMs) / 1000))\n      return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')\n    },\n    dur() {\n      if (!this.run) return ''\n      const s = Math.max(0, Math.floor((this.nowMs - new Date(this.run.started_at).getTime()) / 1000))\n      return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(x => String(x).padStart(2, '0')).join(':')\n    }\n  },\n  watch: { msg(m) { this.apply(m) } },\n  mounted() { this.apply(this.msg); this.timer = setInterval(() => { this.nowMs = Date.now() }, 1000) },\n  unmounted() { clearInterval(this.timer) },\n  methods: {\n    apply(m) {\n      if (!(m && m.payload && 'run' in m.payload)) return\n      this.st = m.payload\n      const c = m.payload.cfg || {}\n      if (!this.cfgLoaded && Object.keys(c).length) {\n        ['interval_s', 'dr', 'tx_power', 'confirmed'].forEach(k => { if (c[k] != null) this.cfgForm[k] = c[k] })\n        this.cfgLoaded = true\n      }\n    },\n    icon(s) { return { WAITING: '⏸', QUEUED: '⏳', SENT: '📡', ACKED: '✅', REPORTED: '✅', APPLIED: '✅', NACKED: '❌', REJECTED: '❌', CANCELED: '—' }[s] || s },\n    autoDoppler() {\n      if (this.dopplerTouched) return\n      const x = this.label.match(/-?\\d+(?:[.,]\\d+)?(?!.*\\d)/)\n      this.doppler = x ? x[0].replace(',', '.') : ''\n    },\n    start() {\n      this.send({ topic: 'start_run', payload: { label: this.label, doppler_value: this.doppler, doppler_unit: this.unit, notes: this.notes, replay_period_s: this.replay,\n        apply_cfg: this.applyCfg && !this.replay, cfg: JSON.parse(JSON.stringify(this.cfgForm)) } })\n    },\n    stop() {\n      if (confirm('Finalizar o teste #' + this.run.run_id + '?')) {\n        this.send({ topic: 'stop_run', payload: {} })\n        this.dopplerTouched = false\n      }\n    },\n    hhmmss(t) { return t ? new Date(t).toLocaleTimeString('pt-BR') : '' },\n    grid(s) {\n      const n = (v, d) => v == null ? '—' : Number(v).toFixed(d)\n      if (s.replay_period_s) {\n        return [\n          { k: 'Recebidos (ChirpStack)', v: s.uplink_rows, e: 'esperados ' + (s.replay_expected ?? '—') },\n          { k: 'PDR replay', v: n(s.replay_pdr_pct, 1) + ' %' },\n          { k: 'Gateway: CRC ok', v: s.phy_ok ?? '—', e: 'CRC com erro: ' + (s.phy_crc_err ?? '—') },\n          { k: 'RSSI médio', v: n(s.rssi_mean_dbm, 1), e: 'σ ' + n(s.rssi_std_dbm, 1) + ' dBm' },\n          { k: 'SNR médio', v: n(s.snr_mean_db, 1), e: 'mín ' + n(s.snr_min_db, 1) + ' dB' },\n          { k: 'foff médio', v: n(s.phy_foff_mean_hz ?? s.foff_mean_hz, 0), e: 'σ ' + n(s.phy_foff_std_hz ?? s.foff_std_hz, 0) + ' Hz' }\n        ]\n      }\n      return [\n        { k: 'Recebidos', v: s.packets_received },\n        { k: 'Perdidos (fCnt)', v: s.packets_lost ?? '—' },\n        { k: 'PDR', v: n(s.pdr_pct, 1) + ' %' },\n        { k: 'RSSI médio', v: n(s.rssi_mean_dbm, 1), e: 'σ ' + n(s.rssi_std_dbm, 1) + ' dBm' },\n        { k: 'SNR médio', v: n(s.snr_mean_db, 1), e: 'σ ' + n(s.snr_std_db, 1) + ' dB' },\n        { k: 'foff médio', v: n(s.foff_mean_hz, 0), e: 'σ ' + n(s.foff_std_hz, 0) + ' Hz' },\n        { k: 'Intervalo médio', v: n(s.gap_mean_s, 2) + ' s', e: 'cfg ' + (s.cfg_interval_s ?? '—') + ' s' }\n      ]\n    }\n  }\n}\n</script>\n\n<style>\n.xt-sg { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; margin: 8px 0; }\n.xt-sg div { border: 1px solid rgba(128,128,128,.25); border-radius: 6px; padding: 4px 8px; display: flex; flex-direction: column; }\n.xt-sg span { font-size: 11px; opacity: .7; } .xt-sg b { font-size: 17px; font-variant-numeric: tabular-nums; } .xt-sg em { font-size: 11px; font-style: normal; opacity: .7; }\n</style>\n<style>\n.xt { font-size: 14px; width: 100%; }\n.xt-lbl { display: block; font-size: 12px; opacity: .75; margin-top: 8px; }\n.xt-in { width: 100%; padding: 6px 8px; border: 1px solid rgba(128,128,128,.5); border-radius: 4px; background: rgb(var(--v-theme-surface)); color: rgb(var(--v-theme-on-surface)); }\n.xt-row { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }\n.xt-actions { margin-top: 12px; }\n.xt-btn { width: 100%; padding: 10px 14px; border-radius: 6px; border: none; cursor: pointer; font-weight: 700; font-size: 15px; color: #fff; }\n.xt-primary { background: rgb(var(--v-theme-primary)); } .xt-stop { background: #c62828; }\n.xt-err { margin-top: 8px; color: #c62828; font-weight: 600; }\n.xt-card { margin-top: 12px; padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(128,128,128,.3); }\n.xt-card.live { border-color: #c62828; }\n.xt-card.prep { border-color: #b45309; }\n.xt-cfg { margin-top: 10px; padding: 8px; border: 1px dashed rgba(128,128,128,.4); border-radius: 6px; }\n.xt-chk { font-size: 13px; font-weight: 600; display: flex; gap: 6px; align-items: center; }\n.xt-grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 8px; }\n.xt-title { font-weight: 700; }\n.xt-small { font-size: 12px; opacity: .75; }\n.xt-link { font-weight: 600; color: rgb(var(--v-theme-primary)); }\n</style>\n",
+        "storeOutMessages": false,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1180,
+        "y": 260,
+        "wires": [
+            [
+                "ex_fn_test_cmd"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_tpl_runs",
+        "type": "ui-template",
+        "group": "ex_g_runs",
+        "page": "",
+        "ui": "",
+        "name": "Testes gravados",
+        "order": 1,
+        "width": "8",
+        "height": "0",
+        "head": "",
+        "format": "<template>\n  <div class=\"xr\">\n    <div class=\"xr-links\">\n      <a :href=\"'/experimento/export/runs.csv'\" download>📥 Resumo de todos os testes</a>\n      <a :href=\"'/experimento/export/run/all'\" download>📥 Pacotes de todos os testes</a>\n      <a :href=\"'/experimento/export/uplinks.csv'\" download>📥 Todos os pacotes (com e sem teste)</a>\n      <button class=\"xr-btn\" @click=\"send({ topic: 'refresh_runs' })\">↻ Atualizar</button>\n    </div>\n    <div class=\"xr-scroll\">\n      <table class=\"xr-list\">\n        <thead><tr>\n          <th>#</th><th>Teste</th><th>Doppler</th><th>Início</th><th>Duração</th><th>Cfg</th><th title=\"uplinks confirmados / não confirmados\">Conf.</th><th title=\"reinícios do E77 durante o teste (cada reinício envia o report de partida 3 vezes, mas conta uma vez só)\">Reinic.</th>\n          <th>Receb.</th><th>Perd.</th><th>PDR %</th><th>CRC err</th><th>RSSI</th><th>SNR</th><th>foff (Hz)</th><th>Δt médio</th><th></th>\n        </tr></thead>\n        <tbody>\n          <tr v-for=\"r in rows\" :key=\"r.run_id\" :class=\"{ running: !r.ended_at }\">\n            <td>{{ r.run_id }}</td>\n            <td :title=\"r.notes || ''\">{{ r.label }}<span v-if=\"!r.ended_at\"> 🔴</span></td>\n            <td>{{ r.doppler_value ?? '—' }} {{ r.doppler_value != null ? r.doppler_unit : '' }}</td>\n            <td>{{ dt(r.started_at) }}</td>\n            <td>{{ dur(r.duration_s) }}</td>\n            <td>{{ cfgTxt(r) }}</td>\n            <td :title=\"confTitle(r)\">{{ confTxt(r) }}</td>\n            <td :class=\"{ 'xr-bad': r.device_boots > 0 }\">{{ r.device_boots ?? '—' }}</td>\n            <td>{{ r.replay_period_s ? r.uplink_rows + '/' + (r.replay_expected ?? '—') : r.packets_received }}</td>\n            <td>{{ r.replay_period_s ? '' : (r.packets_lost ?? '—') }}</td>\n            <td :title=\"r.replay_period_s ? 'recebidos ÷ esperados pelo período do loop' : 'pelo fCnt'\">{{ n(r.replay_period_s ? r.replay_pdr_pct : r.pdr_pct, 1) }}<span v-if=\"r.replay_period_s\" class=\"xr-tag\"> rep</span></td>\n            <td>{{ r.phy_crc_err ?? '—' }}</td>\n            <td>{{ n(r.rssi_mean_dbm, 1) }}</td>\n            <td>{{ n(r.snr_mean_db, 1) }}</td>\n            <td>{{ n(r.phy_foff_mean_hz ?? r.foff_mean_hz, 0) }}</td>\n            <td>{{ n(r.gap_mean_s, 2) }}</td>\n            <td><a :href=\"'/experimento/export/run/' + r.run_id\" download>CSV</a>\n              · <a :href=\"'/experimento/export/phy/' + r.run_id\" download title=\"quadros físicos do gateway (inclui CRC com erro)\">PHY</a>\n              <button class=\"xr-del\" v-if=\"r.ended_at\" title=\"Apagar este teste e seus pacotes\" @click=\"del(r)\">🗑</button></td>\n          </tr>\n          <tr v-if=\"!rows.length\"><td colspan=\"17\" class=\"xr-empty\">Nenhum teste ainda. Dê um nome e clique em \"Iniciar teste\".</td></tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"xr-small\">\n      Banco PostgreSQL <b>doppler_study</b> (127.0.0.1:5432, usuário chirpstack). Tabelas: test_runs, uplinks, gw_rxpk, gw_frames, config_commands.\n      Views: <b>run_summary</b> (1 linha por teste) e <b>uplinks_full</b> (pacotes + foff + nome do teste).\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() { return { rows: [] } },\n  watch: { msg(m) { this.apply(m) } },\n  mounted() { this.apply(this.msg) },\n  methods: {\n    del(r) {\n      if (confirm('Apagar o teste #' + r.run_id + ' \"' + r.label + '\" e todos os seus pacotes? Baixe o CSV antes se precisar.')) {\n        this.send({ topic: 'delete_run', payload: { run_id: r.run_id } })\n      }\n    },\n    apply(m) { if (m && m.payload && Array.isArray(m.payload.rows)) this.rows = m.payload.rows },\n    cfgTxt(r) {\n      const p = []\n      if (r.cfg_interval_s != null) p.push(r.cfg_interval_s + ' s')\n      if (r.cfg_dr != null) p.push('DR' + r.cfg_dr)\n      if (r.cfg_tx_power != null) p.push('P' + r.cfg_tx_power)\n      return p.length ? p.join(' · ') : '—'\n    },\n    confTxt(r) {\n      const c = Number(r.uplinks_confirmed || 0), u = Number(r.uplinks_unconfirmed || 0)\n      if (!c && !u) return '—'\n      if (!u) return '✓ todos (' + c + ')'\n      if (!c) return '✗ nenhum (' + u + ')'\n      return c + ' / ' + u\n    },\n    confTitle(r) { return (r.uplinks_confirmed || 0) + ' confirmados · ' + (r.uplinks_unconfirmed || 0) + ' não confirmados' },\n    n(v, d) { return v == null ? '—' : Number(v).toFixed(d) },\n    dt(t) { return t ? new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '' },\n    dur(s) {\n      if (s == null) return ''\n      s = Math.floor(Number(s))\n      return (s >= 3600 ? Math.floor(s / 3600) + 'h ' : '') + Math.floor(s / 60) % 60 + 'min ' + s % 60 + 's'\n    }\n  }\n}\n</script>\n\n<style>\n.xr { font-size: 14px; width: 100%; }\n.xr-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 8px; }\n.xr-links a { font-weight: 600; color: rgb(var(--v-theme-primary)); text-decoration: none; }\n.xr-btn { padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(128,128,128,.5); background: transparent; color: inherit; cursor: pointer; }\n.xr-scroll { overflow-x: auto; }\n.xr-list { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }\n.xr-list th { text-align: left; opacity: .7; font-weight: 600; padding: 4px; border-bottom: 1px solid rgba(128,128,128,.3); white-space: nowrap; }\n.xr-list td { padding: 4px; border-bottom: 1px solid rgba(128,128,128,.12); white-space: nowrap; }\n.xr-list a { color: rgb(var(--v-theme-primary)); font-weight: 600; }\n.xr-del { margin-left: 6px; border: none; background: transparent; cursor: pointer; }\n.xr-bad { color: #c62828; font-weight: 700; }\n.xr-tag { font-size: 10px; opacity: .6; }\n.running { background: rgba(198,40,40,.06); }\n.xr-empty { text-align: center; opacity: .6; padding: 16px; }\n.xr-small { font-size: 12px; opacity: .7; margin-top: 8px; }\n</style>\n",
+        "storeOutMessages": false,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1180,
+        "y": 340,
+        "wires": [
+            [
+                "ex_fn_test_cmd",
+                "ex_fn_maint"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_pub_cfg",
+        "type": "function",
+        "name": "Estado: configuração",
+        "func": "const t = flow.get('ex_target') || {};\nreturn {\n    payload: {\n        devEui: t.devEui,\n        cfg: flow.get('ex_cfg') || {},\n        cfgSrc: flow.get('ex_cfg_src') || {},\n        cmds: (flow.get('ex_cmds') || []).slice(-12).reverse(),\n        lastReport: flow.get('ex_lastReport') || null,\n        lastBoot: flow.get('ex_lastBoot') || null,\n        lastLog: flow.get('ex_lastLog') || null,\n        error: flow.get('ex_cfg_error') || null,\n        t: Date.now()\n    }\n};\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 100,
+        "wires": [
+            [
+                "ex_tpl_cfg"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_pub_live",
+        "type": "function",
+        "name": "Estado: ao vivo",
+        "func": "const recent = flow.get('ex_recent') || [];\nconst u2p = flow.get('ex_uid2phy') || {};\nconst p2r = flow.get('ex_phy2rx') || {};\n\nrecent.forEach(r => {\n    if (r.foffOk || !r.uid) return;\n    const phy = u2p['u' + r.uid];\n    const list = phy && Array.isArray(p2r[phy]) ? p2r[phy] : [];\n    let best = null;\n    list.forEach(x => { if (Math.abs(x.t - r.t) <= 2000 && (!best || Math.abs(x.t - r.t) < Math.abs(best.t - r.t))) best = x; });\n    if (best) { r.foff = best.foff; r.rssis = best.rssis; r.foffOk = true; }\n    else { r.foff = null; }\n});\nconst t = flow.get('ex_target') || {};\nconst st = (flow.get('ex_dev') || {})[t.devEui] || {};\nconst cfg = flow.get('ex_cfg') || {};\nconst pend = (flow.get('ex_cmds') || []).filter(c => c.command === 'SET_INTERVAL' && (c.status === 'QUEUED' || c.status === 'SENT')).pop();\nconst run = flow.get('ex_run');\nreturn {\n    payload: {\n        serverNow: Date.now(),\n        devEui: t.devEui,\n        lastRxMs: st.lastRxMs || null,\n        replay: !!st.replayLike,\n        cfgInterval: st.replayLike ? (st.loopPeriod ? Math.round(st.loopPeriod * 100) / 100 : null) : (cfg.interval_s ?? null),\n        pendingInterval: pend ? Number(pend.value) : null,\n        run: run ? { id: run.run_id, label: run.label } : null,\n        lastBoot: flow.get('ex_lastBoot') || null,\n        recent: recent\n    }\n};\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 180,
+        "wires": [
+            [
+                "ex_tpl_live"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_pub_test",
+        "type": "function",
+        "name": "Estado: teste",
+        "func": "const ps = flow.get('ex_pending_start');\nlet prep = null;\nif (ps) {\n    const mine = ps.batch ? (flow.get('ex_cmds') || []).filter(c => c.batch === ps.batch) : [];\n    prep = {\n        label: ps.label, since: ps.since, deadline: ps.deadline, total: mine.length,\n        done: mine.filter(c => ['ACKED', 'REPORTED', 'APPLIED'].includes(c.status)).length,\n        items: mine.map(c => ({ desc: c.desc, status: c.status }))\n    };\n}\nreturn {\n    payload: {\n        run: flow.get('ex_run') || null,\n        prep: prep,\n        summary: flow.get('ex_run_summary') || null,\n        lastFinished: flow.get('ex_last_finished') || null,\n        error: flow.get('ex_lastError') || null,\n        cfg: flow.get('ex_cfg') || {},\n        t: Date.now()\n    }\n};\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 260,
+        "wires": [
+            [
+                "ex_tpl_test"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_pg_write",
+        "type": "postgresql",
+        "name": "Gravar (doppler_study)",
+        "query": "",
+        "postgreSQLConfig": "ex_pg",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 960,
+        "y": 420,
+        "wires": [
+            []
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_pg_read",
+        "type": "postgresql",
+        "name": "Consultar (doppler_study)",
+        "query": "",
+        "postgreSQLConfig": "ex_pg",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 520,
+        "y": 500,
+        "wires": [
+            [
+                "ex_fn_on_read"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_on_read",
+        "type": "function",
+        "name": "Rotear resultado da consulta",
+        "func": "\n\nconst rows = Array.isArray(msg.payload) ? msg.payload : [];\nconst out = [null, null, null, null, null];\nconst FIELD = { SET_INTERVAL: 'interval_s', SET_DATARATE: 'dr', SET_TXPOWER: 'tx_power', SET_ADR: 'adr', SET_CONFIRMED: 'confirmed', SET_CHANNEL: 'channel' };\nconst ms = (d) => d ? new Date(d).getTime() : null;\nconst num = (v) => (v === null || v === undefined) ? null : Number(v);\n\nconst CMDN = { 0: 'BOOT', 1: 'SET_INTERVAL', 2: 'SET_TXPOWER', 3: 'SET_DATARATE', 4: 'SET_ADR', 5: 'SET_CONFIRMED', 6: 'FORCE_SEND', 7: 'RESET', 8: 'SET_NBTRANS', 9: 'SET_CHANNEL' };\nconst reportRow = (r) => {\n    if (r.f_port !== 10 || !r.payload_hex || r.payload_hex.length < 20 || r.payload_hex.slice(0, 2) !== '80') return {};\n    const b = Buffer.from(r.payload_hex, 'hex');\n    const st = b[2], boot = b[1] === 0, idx = b.length >= 14 ? b[13] : null;\n    const txt = (boot ? (idx > 1 ? '↻ repetição ' + idx + '/3 do report de partida (mesmo reinício)' : '🔁 REINÍCIO DETECTADO · report de partida' + (idx ? ' 1/3' : '')) : (CMDN[b[1]] || '0x' + b[1].toString(16)) + (idx ? ' · índice de partida ' + idx : '')) +\n        ' → ' + (st === 0 ? 'ok' : 'erro ' + st) + ' · ' + b.readUInt16BE(3) + ' s · DR' + b[5] + ' · P' + b.readInt8(6) + ' · ADR ' + ((b[7] & 1) ? 'ON' : 'OFF') +\n        ' · conf. ' + ((b[7] & 2) ? 'ON' : 'OFF') + (b.length >= 14 ? ' · NbTrans ' + b[10] + ' · janela RX ' + b.readUInt16BE(11) + ' ms' : '') +\n        (b.length >= 18 ? ' · canal ' + (b[14] === 1 ? 'fixo ' + (['868,1', '868,3', '868,5'][b[15]] || '?') + ' MHz' : 'hopping') + ' (máscara 0x' + b.readUInt16BE(16).toString(16).padStart(4, '0') + ')' : '');\n    return { kind: 'report', repTxt: txt, repOk: st === 0, boot: boot && !(idx > 1), gap: null, lost: null };\n};\nconst parseVal = (cmd, v) => (cmd === 'SET_ADR' || cmd === 'SET_CONFIRMED') ? v === 'true' : Number(v);\n\nswitch (msg.topic) {\n    case 'restore_run':\n        flow.set('ex_run', rows[0] || null);\n        out[1] = {}; out[2] = {};\n        break;\n    case 'restore_cfg': {\n        const cfg = flow.get('ex_cfg') || {};\n        const srcH = flow.get('ex_cfg_src') || {};\n        rows.forEach(r => { if (FIELD[r.command] && r.command !== 'SET_CHANNEL' && cfg[FIELD[r.command]] === undefined) { cfg[FIELD[r.command]] = parseVal(r.command, r.value); srcH[FIELD[r.command]] = { src: 'restaurado', t: ms(r.created_at) }; } });\n        flow.set('ex_cfg_src', srcH);\n        flow.set('ex_cfg', cfg);\n        out[0] = {}; out[1] = {};\n        break;\n    }\n    case 'restore_cmds':\n        if ((flow.get('ex_cmds') || []).length === 0) {\n            flow.set('ex_cmds', rows.reverse().map(r => ({\n                id: r.cmd_id, command: r.command, value: r.value, bytes: r.bytes_hex,\n                status: r.status, createdAt: ms(r.created_at), txAt: ms(r.tx_at), ackAt: ms(r.ack_at),\n                verify: ['ACKED', 'APPLIED', 'REPORTED'].includes(r.status) ? 'na' : null, desc: r.command + ' = ' + r.value\n            })));\n        }\n        out[0] = {};\n        break;\n    case 'restore_report': {\n\n        const r = rows[0];\n        if (r) {\n            const cfg = flow.get('ex_cfg') || {}, srcs = flow.get('ex_cfg_src') || {}, t = ms(r.received_at);\n            const vals = { interval_s: r.interval_s, dr: r.dr, tx_power: r.tx_power, adr: r.adr, confirmed: r.confirmed, nb_trans: r.nb_trans, rx_max_ms: r.rx_max_ms,\n                channel: (r.channel_mode === null || r.channel_mode === undefined) ? undefined : (r.channel_mode === 1 ? r.fixed_channel : 255), chan_mask: r.chan_mask };\n            Object.keys(vals).forEach(k => {\n                if (vals[k] === null || vals[k] === undefined) return;\n                const cur = srcs[k];\n                if (!cur || cur.t < t) { cfg[k] = vals[k]; srcs[k] = { src: 'report', t: t }; }\n            });\n            flow.set('ex_cfg', cfg); flow.set('ex_cfg_src', srcs);\n        }\n        out[0] = {}; out[1] = {};\n        break;\n    }\n    case 'restore_boot':\n        if (rows[0] && !flow.get('ex_lastBoot')) flow.set('ex_lastBoot', { t: ms(rows[0].received_at), fcnt: rows[0].f_cnt, idx: rows[0].boot_index });\n        out[1] = {}; out[0] = {};\n        break;\n    case 'restore_recent':\n        if ((flow.get('ex_recent') || []).length === 0 && rows.length) {\n            rows.reverse();\n            flow.set('ex_recent', rows.map(r => ({\n                t: ms(r.received_at), fcnt: r.f_cnt, gap: r.gap_s, lost: r.fcnt_gap, rssi: r.rssi_dbm, snr: r.snr_db,\n                dr: r.dr, sf: r.sf, freq: num(r.frequency_hz), foff: r.foff_hz, rssis: r.rssis_dbm,\n                uid: r.uplink_id != null ? String(r.uplink_id) : null, cfgInt: r.cfg_interval_s,\n                seq: num(r.source_seq), run: r.run_id, rep: r.is_repeat, foffOk: r.foff_hz != null,\n                conf: typeof r.confirmed === 'boolean' ? r.confirmed : null,\n                ...reportRow(r)\n            })));\n            const last = rows[rows.length - 1];\n            const devs = flow.get('ex_dev') || {};\n            if (!devs[last.dev_eui]) devs[last.dev_eui] = { lastRxMs: ms(last.received_at), lastFcnt: last.f_cnt, devAddr: last.dev_addr };\n            flow.set('ex_dev', devs);\n        }\n        out[1] = {};\n        break;\n    case 'run_started':\n        flow.set('ex_run', rows[0] || null);\n        flow.set('ex_run_summary', null);\n        out[1] = {}; out[2] = {};\n        out[4] = { topic: 'runs_list', query: flow.get('ex_q_runs') };\n        break;\n    case 'run_stopped':\n        flow.set('ex_run', null);\n        flow.set('ex_run_summary', null);\n        out[1] = {}; out[2] = {};\n        out[4] = [\n            { topic: 'final_summary', query: 'SELECT * FROM run_summary WHERE run_id = $1', params: [rows[0] && rows[0].run_id] },\n            { topic: 'runs_list', query: flow.get('ex_q_runs') }\n        ];\n        break;\n    case 'run_summary':\n        if (flow.get('ex_run')) flow.set('ex_run_summary', rows[0] || null);\n        out[2] = {};\n        break;\n    case 'final_summary':\n        flow.set('ex_last_finished', rows[0] || null);\n        out[2] = {};\n        break;\n    case 'runs_list':\n        out[3] = { payload: { rows: rows, t: Date.now() } };\n        break;\n}\nreturn out;\n",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 500,
+        "wires": [
+            [
+                "ex_fn_pub_cfg"
+            ],
+            [
+                "ex_fn_pub_live"
+            ],
+            [
+                "ex_fn_pub_test"
+            ],
+            [
+                "ex_tpl_runs"
+            ],
+            [
+                "ex_pg_read"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_catch_db",
+        "type": "catch",
+        "name": "Erros do banco",
+        "scope": [
+            "ex_pg_write",
+            "ex_pg_read"
+        ],
+        "uncaught": false,
+        "x": 520,
+        "y": 580,
+        "wires": [
+            [
+                "ex_fn_dberr"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_dberr",
+        "type": "function",
+        "name": "Mostrar erro do banco",
+        "func": "const e = (msg.error && msg.error.message) || 'erro desconhecido';\nflow.set('ex_lastError', 'Erro no banco: ' + e);\nnode.warn('doppler_study: ' + e + ' | query: ' + String(msg.query || '').slice(0, 200));\nreturn {};\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 580,
+        "wires": [
+            [
+                "ex_fn_pub_test"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_inj_start",
+        "type": "inject",
+        "name": "Ao iniciar",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 500,
+        "wires": [
+            [
+                "ex_fn_init"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_init",
+        "type": "function",
+        "name": "Init: alvo + restaurar estado",
+        "func": "\nflow.set('ex_target', {\n    appId: '00000000-0000-0000-0000-000000000001',\n    devEui: '0000000000000001'\n});\nflow.set('ex_q_runs',\n    'SELECT run_id, label, doppler_value, doppler_unit, started_at, ended_at, duration_s, ' +\n    'cfg_interval_s, cfg_dr, cfg_tx_power, packets_received, packets_lost, pdr_pct, device_boots, ' +\n    'rssi_mean_dbm, snr_mean_db, foff_mean_hz, gap_mean_s, notes, uplink_rows, replay_period_s, replay_expected, ' +\n    'replay_pdr_pct, phy_ok, phy_crc_err, phy_foff_mean_hz, uplinks_confirmed, uplinks_unconfirmed ' +\n    'FROM run_summary ORDER BY run_id DESC LIMIT 100');\nflow.set('ex_q_stats',\n    'SELECT (SELECT count(*) FROM test_runs) AS runs, (SELECT count(*) FROM uplinks) AS uplinks, ' +\n    '(SELECT count(*) FROM uplinks WHERE run_id IS NULL) AS uplinks_free, (SELECT count(*) FROM gw_rxpk) AS rxpk, ' +\n    '(SELECT count(*) FROM gw_frames) AS frames, (SELECT count(*) FROM config_commands) AS cmds, ' +\n    '(SELECT count(*) FROM config_reports) AS reports, pg_size_pretty(pg_database_size(current_database())) AS db_size');\nif (!flow.get('ex_cfg')) flow.set('ex_cfg', {});\nif (!flow.get('ex_cmds')) flow.set('ex_cmds', []);\nif (!flow.get('ex_recent')) flow.set('ex_recent', []);\nif (!flow.get('ex_dev')) flow.set('ex_dev', {});\n\nconst dev = flow.get('ex_target').devEui;\n\nreturn [[\n    { topic: 'restore_run', query: 'SELECT * FROM test_runs WHERE ended_at IS NULL ORDER BY run_id DESC LIMIT 1' },\n    { topic: 'restore_cfg', query: \"SELECT DISTINCT ON (command) command, value FROM config_commands WHERE status IN ('ACKED', 'APPLIED', 'REPORTED') AND dev_eui = $1 ORDER BY command, created_at DESC\", params: [dev] },\n    { topic: 'restore_cmds', query: 'SELECT * FROM config_commands WHERE dev_eui = $1 ORDER BY created_at DESC LIMIT 15', params: [dev] },\n    { topic: 'restore_recent', query: 'SELECT * FROM uplinks_full WHERE dev_eui = $1 ORDER BY id DESC LIMIT 30', params: [dev] },\n    { topic: 'restore_report', query: 'SELECT * FROM config_reports WHERE dev_eui = $1 ORDER BY id DESC LIMIT 1', params: [dev] },\n    { topic: 'restore_boot', query: 'SELECT received_at, f_cnt, boot_index FROM config_reports cr WHERE dev_eui = $1 AND last_cmd = 0 AND NOT EXISTS (SELECT 1 FROM config_reports p WHERE p.dev_eui = cr.dev_eui AND p.last_cmd = 0 AND p.id < cr.id AND p.received_at > cr.received_at - interval \\'30 seconds\\') ORDER BY id DESC LIMIT 1', params: [dev] },\n    { topic: 'runs_list', query: flow.get('ex_q_runs') }\n]];\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 500,
+        "wires": [
+            [
+                "ex_pg_read"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_inj_tick",
+        "type": "inject",
+        "name": "A cada 2 s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "3",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 540,
+        "wires": [
+            [
+                "ex_fn_tick",
+                "ex_fn_prestart"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_tick",
+        "type": "function",
+        "name": "Resumo do teste / lista",
+        "func": "\nconst n = (context.get('n') || 0) + 1;\ncontext.set('n', n);\nconst out = [];\nconst r = flow.get('ex_run');\nif (r) out.push({ topic: 'run_summary', query: 'SELECT * FROM run_summary WHERE run_id = $1', params: [r.run_id] });\nif (n % 15 === 0) out.push({ topic: 'runs_list', query: flow.get('ex_q_runs') });\nconst stats = (n % 15 === 1) ? { topic: 'maint_stats' } : null;\nreturn [out.length ? out : null, stats];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 540,
+        "wires": [
+            [
+                "ex_pg_read"
+            ],
+            [
+                "ex_fn_maint"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_uplink",
+        "type": "function",
+        "name": "Uplink → banco + contador",
+        "func": "\n\nif (!/\\/event\\/up$/.test(msg.topic)) return null;\nconst p = msg.payload;\nif (!p || typeof p !== 'object' || !p.deviceInfo) return null;\n\nconst target = flow.get('ex_target') || {};\nconst devEui = String(p.deviceInfo.devEui || '').toLowerCase();\nconst now = Date.now();\nconst rx = (p.rxInfo && p.rxInfo[0]) || {};\nconst tx = p.txInfo || {};\nconst lora = (tx.modulation && tx.modulation.lora) || {};\n\nlet bytes;\ntry { bytes = Buffer.from(p.data || '', 'base64'); } catch (e) { bytes = Buffer.alloc(0); }\nlet s = {};\nif (bytes.length >= 20) {\n    s = {\n        nodeId: bytes.readUInt8(1),\n        seq: bytes.readUInt32LE(2),\n        payloadType: bytes.readUInt8(6),\n        temp: bytes.readInt16LE(8) / 100,\n        hum: bytes.readUInt16LE(10) / 100,\n        batteryMv: bytes.readUInt16LE(14),\n        uptimeS: bytes.readUInt32LE(16)\n    };\n}\n\nconst CMD = { 0: 'BOOT (device reiniciou)', 1: 'SET_INTERVAL', 2: 'SET_TXPOWER', 3: 'SET_DATARATE', 4: 'SET_ADR', 5: 'SET_CONFIRMED', 6: 'FORCE_SEND', 7: 'RESET', 8: 'SET_NBTRANS', 9: 'SET_CHANNEL' };\nconst CH_MHZ = ['868,1', '868,3', '868,5'];\nconst CH_HZ = [868100000, 868300000, 868500000];\nconst chanName = (v) => v === 255 ? 'hopping' : (CH_MHZ[v] ? 'fixo ' + CH_MHZ[v] + ' MHz' : 'canal ' + v);\nconst REPORT_ERR = { 1: 'tamanho inválido', 2: 'valor inválido', 3: 'falha ao aplicar' };\nlet rep = null;\nif (p.fPort === 10 && bytes.length >= 10 && bytes[0] === 0x80) {\n    rep = {\n        lastCmd: bytes[1], status: bytes[2], interval_s: bytes.readUInt16BE(3), dr: bytes[5], tx_power: bytes.readInt8(6),\n        adr: (bytes[7] & 1) !== 0, confirmed: (bytes[7] & 2) !== 0, counter: bytes.readUInt16BE(8),\n\n        nbTrans: bytes.length >= 14 ? bytes[10] : null,\n        rxMaxMs: bytes.length >= 14 ? bytes.readUInt16BE(11) : null,\n        bootIdx: bytes.length >= 14 ? bytes[13] : null,\n\n        chanMode: bytes.length >= 18 ? bytes[14] : null,\n        fixedCh: bytes.length >= 18 ? bytes[15] : null,\n        chanMask: bytes.length >= 18 ? bytes.readUInt16BE(16) : null\n    };\n    rep.channel = rep.chanMode === null ? null : (rep.chanMode === 1 ? rep.fixedCh : 255);\n}\n\nconst devs = flow.get('ex_dev') || {};\nconst st = devs[devEui] || {};\n\nconst runNow = flow.get('ex_run');\nconst runReplay = !!(runNow && runNow.replay_period_s > 0 && devEui === target.devEui);\n\nconst sameF = typeof st.lastFcnt === 'number' && p.fCnt === st.lastFcnt;\nconst sinceLast = typeof st.lastRxMs === 'number' ? (now - st.lastRxMs) / 1000 : null;\nconst replay = runReplay || (sameF && (st.replayLike || st.lastWasRepeat || (sinceLast !== null && sinceLast > 4)));\nconst isRepeat = sameF && !replay;\n\nconst gap = (!rep && !isRepeat && !st.afterReport && typeof st.lastRxMs === 'number') ? (now - st.lastRxMs) / 1000 : null;\nlet fcntGap = null;\nif (!replay && typeof st.lastFcnt === 'number' && typeof p.fCnt === 'number') {\n    fcntGap = p.fCnt > st.lastFcnt ? p.fCnt - st.lastFcnt - 1 : 0;\n}\n\nlet replayGaps = replay ? (st.replayGaps || []).slice() : [];\nlet loopPeriod = null;\nif (replay) {\n    if (runReplay) loopPeriod = runNow.replay_period_s;\n    else if (replayGaps.length >= 3) loopPeriod = replayGaps.slice().sort((a, b) => a - b)[Math.floor(replayGaps.length / 2)];\n    if (gap !== null) {\n        if (loopPeriod) fcntGap = Math.max(0, Math.round(gap / loopPeriod) - 1);\n        if (!loopPeriod || fcntGap === 0) { replayGaps.push(gap); if (replayGaps.length > 15) replayGaps.shift(); }\n        if (!loopPeriod && replayGaps.length >= 3) loopPeriod = replayGaps.slice().sort((a, b) => a - b)[Math.floor(replayGaps.length / 2)];\n    }\n}\ndevs[devEui] = {\n    lastRxMs: isRepeat ? st.lastRxMs : now, lastFcnt: p.fCnt, devAddr: p.devAddr || st.devAddr || null,\n    afterReport: !!rep || (isRepeat && !!st.afterReport),\n    lastWasRepeat: isRepeat, replayLike: replay, replayGaps: replayGaps, loopPeriod: replay ? loopPeriod : null\n};\nflow.set('ex_dev', devs);\n\nconst isTarget = devEui === target.devEui;\nconst cfg = flow.get('ex_cfg') || {};\nconst run = isTarget ? flow.get('ex_run') : null;\n\nconst row = {\n    run_id: run ? run.run_id : null,\n    received_at: new Date(now).toISOString(),\n    cs_time: p.time || null,\n    gw_time: rx.gwTime || null,\n    dev_eui: devEui,\n    device_name: p.deviceInfo.deviceName || null,\n    dev_addr: p.devAddr || null,\n    f_cnt: p.fCnt ?? null,\n    f_port: p.fPort ?? null,\n    confirmed: typeof p.confirmed === 'boolean' ? p.confirmed : null,\n    adr: typeof p.adr === 'boolean' ? p.adr : null,\n    dr: p.dr ?? null,\n    sf: lora.spreadingFactor ?? null,\n    bandwidth_hz: lora.bandwidth ?? null,\n    code_rate: lora.codeRate || null,\n    frequency_hz: tx.frequency ?? null,\n    rssi_dbm: rx.rssi ?? null,\n    snr_db: rx.snr ?? null,\n    gateway_id: rx.gatewayId || null,\n    uplink_id: rx.uplinkId ?? null,\n    channel: rx.channel ?? null,\n    rf_chain: rx.rfChain ?? null,\n    is_repeat: isRepeat,\n    gap_s: gap,\n    fcnt_gap: fcntGap,\n    cfg_interval_s: isTarget ? (cfg.interval_s ?? null) : null,\n    payload_hex: bytes.toString('hex'),\n    node_id: s.nodeId ?? null,\n    source_seq: s.seq ?? null,\n    payload_type: s.payloadType ?? null,\n    temp_c: s.temp ?? null,\n    humidity_pct: s.hum ?? null,\n    battery_mv: s.batteryMv ?? null,\n    uptime_s: s.uptimeS ?? null,\n    raw: JSON.stringify(p)\n};\nconst keys = Object.keys(row);\nconst dbMsg = {\n    query: 'INSERT INTO uplinks (' + keys.join(',') + ') VALUES (' + keys.map((_, i) => '$' + (i + 1)).join(',') + ')',\n    params: keys.map(k => row[k])\n};\nif (!isTarget) return [dbMsg, null, null];\n\nif (rep) {\n    const cmds = flow.get('ex_cmds') || [];\n    const name = CMD[rep.lastCmd] || ('0x' + rep.lastCmd.toString(16));\n    const c = cmds.find(x => x.command === name && !x.reported && ['QUEUED', 'SENT', 'ACKED', 'NACKED', 'APPLIED'].includes(x.status));\n    const cfgTxt = rep.interval_s + ' s · DR' + rep.dr + ' · P' + rep.tx_power + ' · ADR ' + (rep.adr ? 'ON' : 'OFF') + ' · conf. ' + (rep.confirmed ? 'ON' : 'OFF') +\n        (rep.nbTrans != null ? ' · NbTrans ' + rep.nbTrans + ' · janela RX ' + rep.rxMaxMs + ' ms' : '') +\n        (rep.chanMode != null ? ' · canal ' + chanName(rep.channel) + ' (máscara 0x' + rep.chanMask.toString(16).padStart(4, '0') + ')' : '');\n    const db = [dbMsg];\n\n    Object.assign(cfg, { interval_s: rep.interval_s, dr: rep.dr, tx_power: rep.tx_power, adr: rep.adr, confirmed: rep.confirmed });\n    if (rep.nbTrans != null) Object.assign(cfg, { nb_trans: rep.nbTrans, rx_max_ms: rep.rxMaxMs });\n    if (rep.chanMode != null) Object.assign(cfg, { channel: rep.channel, chan_mask: rep.chanMask });\n    flow.set('ex_cfg', cfg);\n    const srcR = flow.get('ex_cfg_src') || {};\n    ['interval_s', 'dr', 'tx_power', 'adr', 'confirmed'].concat(rep.nbTrans != null ? ['nb_trans', 'rx_max_ms'] : []).concat(rep.chanMode != null ? ['channel', 'chan_mask'] : []).forEach(k => { srcR[k] = { src: 'report', t: now }; });\n    flow.set('ex_cfg_src', srcR);\n\n    const isBootRep = rep.lastCmd === 0;\n    if (isBootRep) {\n        const lb = flow.get('ex_lastBoot');\n        const sameBoot = lb && (now - lb.t) < 30000 && rep.bootIdx !== 1;\n        if (sameBoot) { if (rep.bootIdx) lb.idx = rep.bootIdx; flow.set('ex_lastBoot', lb); }\n        else flow.set('ex_lastBoot', { t: now, fcnt: p.fCnt, idx: rep.bootIdx });\n    }\n    const onoff = (v) => v === true ? 'ON' : (v === false ? 'OFF' : v);\n    if (c) {\n        c.reported = true;\n\n        const gotV = ({ SET_INTERVAL: rep.interval_s, SET_DATARATE: rep.dr, SET_TXPOWER: rep.tx_power, SET_ADR: rep.adr, SET_CONFIRMED: rep.confirmed, SET_CHANNEL: rep.channel })[c.command];\n        const fmtV = (v) => c.command === 'SET_CHANNEL' ? chanName(v) : onoff(v);\n        const wantV = (c.command === 'SET_ADR' || c.command === 'SET_CONFIRMED') ? c.value === 'true' : Number(c.value);\n        if (rep.status === 0 && gotV !== undefined && gotV !== null && gotV !== wantV) {\n            c.status = 'MISMATCH';\n            c.verify = 'fail';\n            c.verifyNote = 'device respondeu OK, mas o report mostra ' + fmtV(gotV) + ' e o pedido era ' + fmtV(wantV);\n        } else if (rep.status === 0) {\n            if (c.status !== 'ACKED') c.status = 'REPORTED';\n            c.verify = 'ok';\n            c.verifyNote = 'report do device confirma ' + c.desc + ' · ' + cfgTxt;\n        } else {\n            c.status = 'REJECTED';\n            c.verify = 'fail';\n            c.verifyNote = 'device rejeitou: ' + (REPORT_ERR[rep.status] || 'status ' + rep.status);\n        }\n        db.push({ query: 'UPDATE config_commands SET status = $2, error = $3 WHERE cmd_id = $1', params: [c.id, c.status, c.verifyNote] });\n        flow.set('ex_cmds', cmds);\n    }\n    const statusTxt = rep.status === 0 ? 'ok' : (REPORT_ERR[rep.status] || rep.status);\n    flow.set('ex_lastReport', { t: now, fcnt: p.fCnt, cmd: name, status: rep.status, statusTxt: statusTxt, cfgTxt: cfgTxt, counter: rep.counter, bootIdx: rep.bootIdx });\n    db.push({\n        query: 'INSERT INTO config_reports (dev_eui, f_cnt, last_cmd, status, interval_s, dr, tx_power, adr, confirmed, cmd_counter, cmd_id, payload_hex, nb_trans, rx_max_ms, boot_index, channel_mode, fixed_channel, chan_mask) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)',\n        params: [devEui, p.fCnt, rep.lastCmd, rep.status, rep.interval_s, rep.dr, rep.tx_power, rep.adr, rep.confirmed, rep.counter, c ? c.id : null, bytes.toString('hex'), rep.nbTrans, rep.rxMaxMs, rep.bootIdx, rep.chanMode, rep.fixedCh, rep.chanMask]\n    });\n\n    const recentR = flow.get('ex_recent') || [];\n    recentR.push({\n        t: now, kind: 'report', fcnt: p.fCnt, gap: null, rep: isRepeat, lost: null, rssi: rx.rssi, snr: rx.snr, dr: p.dr,\n        sf: lora.spreadingFactor, freq: tx.frequency, foff: null, rssis: null,\n        uid: rx.uplinkId != null ? String(rx.uplinkId) : null, cfgInt: null, seq: null, run: run ? run.run_id : null,\n        conf: typeof p.confirmed === 'boolean' ? p.confirmed : null,\n        repTxt: (isBootRep ? (rep.bootIdx > 1 ? '↻ repetição ' + rep.bootIdx + '/3 do report de partida (mesmo reinício)' : '🔁 REINÍCIO DETECTADO · report de partida' + (rep.bootIdx ? ' 1/3' : '')) : name + (rep.bootIdx ? ' · índice de partida ' + rep.bootIdx : '')) + ' → ' + statusTxt + ' · ' + cfgTxt,\n        repOk: rep.status === 0, boot: isBootRep && !(rep.bootIdx > 1)\n    });\n    while (recentR.length > 30) recentR.shift();\n    flow.set('ex_recent', recentR);\n    return [db, {}, {}];\n}\n\nconst recent = flow.get('ex_recent') || [];\nrecent.push({\n    t: now, fcnt: p.fCnt, gap: gap, rep: isRepeat, lost: fcntGap, rssi: rx.rssi, snr: rx.snr, dr: p.dr,\n    sf: lora.spreadingFactor, freq: tx.frequency, foff: null, rssis: null,\n    uid: rx.uplinkId != null ? String(rx.uplinkId) : null, cfgInt: replay ? (loopPeriod ? Math.round(loopPeriod * 100) / 100 : null) : (cfg.interval_s ?? null),\n    seq: s.seq ?? null, run: run ? run.run_id : null,\n    conf: typeof p.confirmed === 'boolean' ? p.confirmed : null\n});\nwhile (recent.length > 30) recent.shift();\nflow.set('ex_recent', recent);\n\nlet cfgPanel = null;\nconst db = [dbMsg];\nconst FIELD = { SET_INTERVAL: 'interval_s', SET_DATARATE: 'dr', SET_ADR: 'adr', SET_CONFIRMED: 'confirmed', SET_CHANNEL: 'channel' };\nconst cmds = flow.get('ex_cmds') || [];\ncmds.forEach(c => {\n    if (c.verify !== 'pending' || !['SENT', 'ACKED', 'NACKED'].includes(c.status)) return;\n    c.upAfter = (c.upAfter || 0) + 1;\n    const v = c.value;\n    const ok = (note) => {\n        c.verify = 'ok'; c.verifyNote = note;\n        if (c.status !== 'ACKED') {\n            c.status = 'APPLIED';\n            db.push({ query: \"UPDATE config_commands SET status = 'APPLIED', error = $2 WHERE cmd_id = $1\", params: [c.id, 'sem ACK LoRaWAN; efeito observado: ' + note] });\n        }\n        if (FIELD[c.command]) cfg[FIELD[c.command]] = (c.command === 'SET_ADR' || c.command === 'SET_CONFIRMED') ? v === 'true' : Number(v);\n        flow.set('ex_cfg', cfg);\n        const srcP = flow.get('ex_cfg_src') || {}, fk = FIELD[c.command], curS = srcP[fk];\n        if (fk && !(curS && curS.src === 'report' && curS.t >= (c.createdAt || 0))) { srcP[fk] = { src: 'pacotes', t: Date.now() }; flow.set('ex_cfg_src', srcP); }\n    };\n    const fail = (note) => { c.verify = 'fail'; c.verifyNote = note; };\n    if (c.command === 'SET_DATARATE') {\n        if (p.dr === Number(v)) ok('DR observado = ' + p.dr);\n        else if (c.upAfter >= 4) fail('DR observado ' + p.dr + ' ≠ ' + v);\n    } else if (c.command === 'SET_INTERVAL') {\n\n        if (c.upAfter >= 2 && gap !== null) {\n            const n = Number(v);\n            if (gap >= n - 1 && gap <= n + Math.max(6, 0.2 * n)) ok('intervalo medido ' + gap.toFixed(2) + ' s');\n            else if (c.upAfter >= 6) fail('intervalo medido ' + gap.toFixed(2) + ' s ≠ ' + v + ' s');\n        }\n    } else if (c.command === 'SET_CONFIRMED') {\n        if (!!p.confirmed === (v === 'true')) ok('uplinks ' + (p.confirmed ? 'confirmados' : 'não confirmados') + ' observados');\n        else if (c.upAfter >= 4) fail('uplinks ainda ' + (p.confirmed ? 'confirmados' : 'não confirmados'));\n    } else if (c.command === 'SET_CHANNEL') {\n\n        const want = Number(v);\n        c.freqs = c.freqs || [];\n        if (tx.frequency && !c.freqs.includes(tx.frequency)) c.freqs.push(tx.frequency);\n        if (want === 255) {\n            if (c.freqs.length >= 2) ok('hopping: uplinks vistos em ' + c.freqs.length + ' canais');\n            else if (c.upAfter >= 8) fail('uplinks ainda em um único canal');\n        } else if (tx.frequency === CH_HZ[want]) ok('uplink em ' + CH_MHZ[want] + ' MHz');\n        else if (c.upAfter >= 4) fail('uplink em ' + (tx.frequency / 1e6).toFixed(1) + ' MHz, esperado ' + CH_MHZ[want] + ' MHz');\n    } else if (c.command === 'SET_ADR') {\n        if (p.adr === (v === 'true')) ok('bit ADR = ' + (p.adr ? 'ON' : 'OFF') + ' no uplink');\n        else if (c.upAfter >= 4) fail('bit ADR no uplink = ' + (p.adr ? 'ON' : 'OFF'));\n    }\n    cfgPanel = {};\n});\nflow.set('ex_cmds', cmds);\n\nreturn [db, {}, cfgPanel];\n",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 100,
+        "wires": [
+            [
+                "ex_pg_write"
+            ],
+            [
+                "ex_fn_pub_live"
+            ],
+            [
+                "ex_fn_pub_cfg",
+                "ex_fn_dispatch"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_mqtt_evt",
+        "type": "mqtt in",
+        "name": "Eventos do device (up/ack/txack/log)",
+        "topic": "application/+/device/+/event/+",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "ex_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 130,
+        "wires": [
+            [
+                "ex_fn_uplink",
+                "ex_fn_devevt"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_devevt",
+        "type": "function",
+        "name": "txack / ack / log",
+        "func": "\n\nconst ev = msg.topic.split('/').pop();\nif (ev !== 'ack' && ev !== 'txack' && ev !== 'log') return null;\nconst p = msg.payload || {};\nconst target = flow.get('ex_target') || {};\nif (p.deviceInfo && String(p.deviceInfo.devEui).toLowerCase() !== target.devEui) return null;\n\nif (ev === 'log') {\n    flow.set('ex_lastLog', { t: Date.now(), level: p.level, code: p.code, desc: p.description });\n    return [null, {}, null];\n}\n\nconst cmds = flow.get('ex_cmds') || [];\nconst c = cmds.find(x => x.id === p.queueItemId);\nif (!c) return null;\n\nconst FIELD = { SET_INTERVAL: 'interval_s', SET_DATARATE: 'dr', SET_TXPOWER: 'tx_power', SET_ADR: 'adr', SET_CONFIRMED: 'confirmed', SET_CHANNEL: 'channel' };\nconst VERIFIABLE = ['SET_INTERVAL', 'SET_DATARATE', 'SET_ADR', 'SET_CONFIRMED', 'SET_CHANNEL'];\nconst db = [];\nlet live = null;\n\nif (ev === 'txack') {\n    if (c.status === 'QUEUED') c.status = 'SENT';\n    c.txAt = Date.now();\n    c.fCntDown = p.fCntDown;\n\n    if (VERIFIABLE.includes(c.command) && !c.verify) { c.verify = 'pending'; c.upAfter = 0; }\n    db.push({\n        query: \"UPDATE config_commands SET status = CASE WHEN status = 'QUEUED' THEN 'SENT' ELSE status END, tx_at = now(), f_cnt_down = $2 WHERE cmd_id = $1\",\n        params: [c.id, p.fCntDown ?? null]\n    });\n} else {\n    c.ackAt = Date.now();\n    if (c.status === 'REJECTED' || c.status === 'REPORTED' || c.status === 'MISMATCH') {\n\n    } else if (p.acknowledged) {\n        c.status = 'ACKED';\n        if (!VERIFIABLE.includes(c.command)) c.verify = 'na';\n        else if (!c.verify) { c.verify = 'pending'; c.upAfter = 0; }\n        const cfg = flow.get('ex_cfg') || {};\n        const f = FIELD[c.command];\n        if (f) cfg[f] = (c.command === 'SET_ADR' || c.command === 'SET_CONFIRMED') ? c.value === 'true' : Number(c.value);\n        flow.set('ex_cfg', cfg);\n        const srcA = flow.get('ex_cfg_src') || {}, curA = srcA[f];\n        if (f && !(curA && curA.src === 'report' && curA.t >= (c.createdAt || 0))) { srcA[f] = { src: 'ack', t: Date.now() }; flow.set('ex_cfg_src', srcA); }\n        live = {};\n    } else if (c.status !== 'APPLIED') {\n\n        c.status = c.verify === 'ok' ? 'APPLIED' : 'NACKED';\n        if (c.status === 'APPLIED') {\n            const cfg = flow.get('ex_cfg') || {};\n            cfg[FIELD[c.command]] = (c.command === 'SET_ADR' || c.command === 'SET_CONFIRMED') ? c.value === 'true' : Number(c.value);\n            flow.set('ex_cfg', cfg);\n            const srcN = flow.get('ex_cfg_src') || {}, fN = FIELD[c.command], curN = srcN[fN];\n            if (fN && !(curN && curN.src === 'report' && curN.t >= (c.createdAt || 0))) { srcN[fN] = { src: 'pacotes', t: Date.now() }; flow.set('ex_cfg_src', srcN); }\n            live = {};\n        }\n    }\n    db.push({ query: 'UPDATE config_commands SET status = $2, ack_at = now() WHERE cmd_id = $1', params: [c.id, c.status] });\n    if (p.acknowledged) c.lorawanAck = true;\n}\nflow.set('ex_cmds', cmds);\nreturn [db, {}, live];\n",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 160,
+        "wires": [
+            [
+                "ex_pg_write"
+            ],
+            [
+                "ex_fn_pub_cfg",
+                "ex_fn_dispatch"
+            ],
+            [
+                "ex_fn_pub_live"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_mqtt_gw",
+        "type": "mqtt in",
+        "name": "Gateway Bridge (bruto)",
+        "topic": "eu868/gateway/+/event/up",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "ex_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 220,
+        "wires": [
+            [
+                "ex_fn_gwframe"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_gwframe",
+        "type": "function",
+        "name": "uplinkId ↔ PHYPayload",
+        "func": "\nconst p = msg.payload;\nif (!p || !p.rxInfo) return null;\nconst rx = Array.isArray(p.rxInfo) ? p.rxInfo[0] : p.rxInfo;\nif (!rx || rx.uplinkId == null || !p.phyPayload) return null;\n\nconst m = flow.get('ex_uid2phy') || {};\nm['u' + rx.uplinkId] = p.phyPayload;\nconst k = Object.keys(m);\nfor (let i = 0; i < k.length - 300; i++) delete m[k[i]];\nflow.set('ex_uid2phy', m);\n\nreturn [{\n    query: 'INSERT INTO gw_frames (uplink_id, gateway_id, phy_payload, frequency_hz, rssi_dbm, snr_db) VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (uplink_id) DO NOTHING',\n    params: [rx.uplinkId, rx.gatewayId || null, p.phyPayload, (p.txInfo && p.txInfo.frequency) || null, rx.rssi ?? null, rx.snr ?? null]\n}, {}];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 220,
+        "wires": [
+            [
+                "ex_pg_write"
+            ],
+            [
+                "ex_fn_pub_live"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_inj_journal",
+        "type": "inject",
+        "name": "Iniciar leitura",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 300,
+        "wires": [
+            [
+                "ex_exec_journal"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_exec_journal",
+        "type": "exec",
+        "name": "journal wm1302-pkt-fwd",
+        "command": "journalctl -u wm1302-pkt-fwd -f -n 0 -o cat",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "true",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "x": 360,
+        "y": 300,
+        "wires": [
+            [
+                "ex_fn_rxpk"
+            ],
+            [],
+            [
+                "ex_delay_restart"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_rxpk",
+        "type": "function",
+        "name": "rxpk → foff",
+        "func": "\nlet buf = (context.get('buf') || '') + String(msg.payload);\nconst lines = buf.split('\\n');\ncontext.set('buf', lines.pop());\n\nconst db = [];\nconst m = flow.get('ex_phy2rx') || {};\nfor (const line of lines) {\n    const i = line.indexOf('JSON up: ');\n    if (i < 0 || line.indexOf('\"rxpk\"') < 0) continue;\n    let j;\n    try { j = JSON.parse(line.slice(i + 9)); } catch (e) { continue; }\n    for (const r of (j.rxpk || [])) {\n        db.push({\n            query: 'INSERT INTO gw_rxpk (phy_payload, tmst, freq_mhz, chan, rfch, datr, codr, stat, rssi_dbm, rssis_dbm, lsnr_db, foff_hz, size) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)',\n            params: [r.data ?? null, r.tmst ?? null, r.freq ?? null, r.chan ?? null, r.rfch ?? null,\n                     r.datr != null ? String(r.datr) : null, r.codr ?? null, r.stat ?? null,\n                     r.rssi ?? null, r.rssis ?? null, r.lsnr ?? null, r.foff ?? null, r.size ?? null]\n        });\n\n        if (r.data) {\n            const list = Array.isArray(m[r.data]) ? m[r.data] : [];\n            list.push({ t: Date.now(), foff: r.foff, rssis: r.rssis });\n            m[r.data] = list.slice(-5);\n        }\n    }\n}\nif (!db.length) return null;\nconst k = Object.keys(m);\nfor (let i = 0; i < k.length - 300; i++) delete m[k[i]];\nflow.set('ex_phy2rx', m);\nreturn [db, {}];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 300,
+        "wires": [
+            [
+                "ex_pg_write"
+            ],
+            [
+                "ex_fn_pub_live"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_delay_restart",
+        "type": "delay",
+        "name": "Reiniciar em 10 s",
+        "pauseType": "delay",
+        "timeout": "10",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 600,
+        "y": 340,
+        "wires": [
+            [
+                "ex_exec_journal"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_mqtt_out",
+        "type": "mqtt out",
+        "name": "Downlink → ChirpStack",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "ex_broker",
+        "x": 960,
+        "y": 40,
+        "wires": [],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_send_cfg",
+        "type": "function",
+        "name": "Montar telecomandos",
+        "func": "\n\nif (msg.topic !== 'send_config') return null;\nconst t = flow.get('ex_target');\nconst cfg = flow.get('ex_cfg') || {};\nconst f = (msg.payload && msg.payload.fields) || {};\nconst want = (k) => f[k] && f[k].send;\nconst errs = [];\nconst list = [];\n\nif (want('interval_s')) {\n    const s = Math.round(Number(f.interval_s.value));\n    if (!(s >= 5 && s <= 3600)) errs.push('Intervalo deve estar entre 5 e 3600 s (mínimo do firmware)');\n    else list.push({ command: 'SET_INTERVAL', value: String(s), bytes: [0x01, (s >> 8) & 0xFF, s & 0xFF], desc: 'Intervalo = ' + s + ' s' });\n}\nif (want('dr')) {\n    const d = Number(f.dr.value);\n    if (!(Number.isInteger(d) && d >= 0 && d <= 6)) errs.push('Data Rate deve ser DR0–DR6');\n    else list.push({ command: 'SET_DATARATE', value: String(d), bytes: [0x03, d], desc: 'Data Rate = DR' + d });\n}\nif (want('tx_power')) {\n    const pw = Number(f.tx_power.value);\n    if (!(Number.isInteger(pw) && pw >= 0 && pw <= 7)) errs.push('TX Power deve ser 0–7');\n    else list.push({ command: 'SET_TXPOWER', value: String(pw), bytes: [0x02, pw], desc: 'TX Power = ' + pw });\n}\nif (want('adr')) {\n    const a = f.adr.value === true || f.adr.value === 'true';\n    list.push({ command: 'SET_ADR', value: String(a), bytes: [0x04, a ? 1 : 0], desc: 'ADR = ' + (a ? 'ON' : 'OFF') });\n}\nif (want('confirmed')) {\n    const c = f.confirmed.value === true || f.confirmed.value === 'true';\n    list.push({ command: 'SET_CONFIRMED', value: String(c), bytes: [0x05, c ? 1 : 0], desc: 'Uplinks confirmados = ' + (c ? 'ON' : 'OFF') });\n}\nif (want('channel')) {\n\n    const ch = Number(f.channel.value);\n    const MHZ = ['868,1', '868,3', '868,5'];\n    if (![0, 1, 2, 255].includes(ch)) errs.push('Canal deve ser 868,1 / 868,3 / 868,5 MHz ou hopping');\n    else list.push({ command: 'SET_CHANNEL', value: String(ch), bytes: [0x09, ch], desc: ch === 255 ? 'Canal = hopping (868,1 · 868,3 · 868,5 MHz)' : 'Canal fixo = ' + MHZ[ch] + ' MHz' });\n}\nif (!errs.length && !list.length) errs.push('Nenhum campo marcado para envio');\n\nconst adrCmd = list.find(c => c.command === 'SET_ADR');\nif (list.some(c => c.command === 'SET_DATARATE')) {\n    if (adrCmd && adrCmd.value === 'true') errs.push('Data Rate fixo não funciona com ADR ON: escolha ADR = OFF');\n    else if (!adrCmd && cfg.adr === true) errs.push('O device está com ADR ON: marque também ADR = OFF para mudar o Data Rate');\n}\nif (errs.length) {\n    flow.set('ex_cfg_error', errs.join(' · '));\n    return [null, null, {}];\n}\nflow.set('ex_cfg_error', null);\n\nconst iv = list.findIndex(c => c.command === 'SET_INTERVAL');\nif (iv >= 0) {\n    const [c] = list.splice(iv, 1);\n    if (cfg.interval_s == null || Number(c.value) < cfg.interval_s) list.unshift(c); else list.push(c);\n}\n\nfunction uuid() {\n    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, ch => {\n        const r = Math.random() * 16 | 0;\n        return (ch === 'x' ? r : (r & 0x3 | 0x8)).toString(16);\n    });\n}\n\nconst ia = list.findIndex(c => c.command === 'SET_ADR');\nif (ia > 0) list.unshift(list.splice(ia, 1)[0]);\n\nconst batch = msg.batch || uuid().slice(0, 8);\nconst cmds = flow.get('ex_cmds') || [];\nconst now = Date.now();\nlist.forEach(c => {\n    c.id = uuid();\n    c.batch = batch;\n    c.status = 'WAITING';\n    c.createdAt = now;\n    c.bytes = Buffer.from(c.bytes).toString('hex');\n    cmds.push(c);\n});\nwhile (cmds.length > 30) cmds.shift();\nflow.set('ex_cmds', cmds);\nreturn [null, null, {}];\n",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 40,
+        "wires": [
+            [],
+            [],
+            [
+                "ex_fn_pub_cfg",
+                "ex_fn_dispatch"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_dispatch",
+        "type": "function",
+        "name": "Despachar 1 por vez",
+        "func": "\n\nconst cmds = flow.get('ex_cmds') || [];\n\nconst busy = cmds.some(c => (c.status === 'QUEUED' || c.status === 'SENT') && Date.now() - (c.createdAt || 0) < 10 * 60 * 1000);\nif (busy) return null;\nconst c = cmds.find(x => x.status === 'WAITING');\nif (!c) return null;\n\nconst t = flow.get('ex_target');\nconst run = flow.get('ex_run');\nconst bytes = Buffer.from(c.bytes, 'hex');\nc.status = 'QUEUED';\nc.createdAt = Date.now();\nflow.set('ex_cmds', cmds);\nreturn [\n    {\n        topic: 'application/' + t.appId + '/device/' + t.devEui + '/command/down',\n        payload: JSON.stringify({ id: c.id, devEui: t.devEui, confirmed: true, fPort: 10, data: bytes.toString('base64') })\n    },\n    {\n        query: 'INSERT INTO config_commands (cmd_id, run_id, dev_eui, command, value, bytes_hex) VALUES ($1,$2,$3,$4,$5,$6)',\n        params: [c.id, run ? run.run_id : null, t.devEui, c.command, c.value, c.bytes]\n    },\n    {}\n];\n",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 40,
+        "wires": [
+            [
+                "ex_mqtt_out"
+            ],
+            [
+                "ex_pg_write"
+            ],
+            [
+                "ex_fn_pub_cfg"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_test_cmd",
+        "type": "function",
+        "name": "Iniciar / finalizar teste",
+        "func": "\n\nconst a = msg.payload || {};\nconst t = flow.get('ex_target') || {};\nconst cfg = flow.get('ex_cfg') || {};\nconst fail = (e) => { flow.set('ex_lastError', e); return [null, {}]; };\n\nswitch (msg.topic) {\n    case 'start_run': {\n        if (flow.get('ex_run')) return fail('Já existe um teste em andamento. Finalize-o antes de iniciar outro.');\n        if (flow.get('ex_pending_start')) return fail('Já há um teste sendo preparado.');\n        const label = String(a.label || '').trim();\n        if (!label) return fail('Informe o nome do teste (ex.: Teste Doppler 3.4).');\n        let dv = (a.doppler_value === '' || a.doppler_value == null) ? null : Number(String(a.doppler_value).replace(',', '.'));\n        if (dv == null) {\n            const m = label.match(/-?\\d+(?:[.,]\\d+)?(?!.*\\d)/);\n            if (m) dv = Number(m[0].replace(',', '.'));\n        }\n        if (dv != null && isNaN(dv)) dv = null;\n        const rp = (a.replay_period_s === '' || a.replay_period_s == null) ? null : Number(String(a.replay_period_s).replace(',', '.'));\n        if (rp != null && !(rp > 0)) return fail('Período do loop do replay deve ser um número em segundos (ou vazio se não for replay).');\n\n        const cmds = flow.get('ex_cmds') || [];\n        const inflight = cmds.filter(c => ['WAITING', 'QUEUED', 'SENT'].includes(c.status) && Date.now() - (c.createdAt || 0) < 600000);\n        if (rp && inflight.length) {\n            return fail('Há telecomandos pendentes na fila. No replay o ChirpStack os enviaria logo após um pacote reproduzido, ' +\n                        'e o gateway fica surdo enquanto transmite. Espere eles terminarem ou use \"Limpar tela\".');\n        }\n\n        flow.set('ex_cmds', cmds.filter(c => ['QUEUED', 'SENT'].includes(c.status) || c.verify === 'pending'));\n        flow.set('ex_recent', []);\n        flow.set('ex_lastReport', null);\n        flow.set('ex_lastLog', null);\n        flow.set('ex_cfg_error', null);\n        flow.set('ex_last_finished', null);\n        flow.set('ex_run_summary', null);\n        flow.set('ex_lastError', null);\n\n        let fields = null;\n        const want = a.cfg || {};\n        if (!rp && a.apply_cfg) {\n            fields = {};\n            const differs = (k, v) => v !== null && v !== undefined && v !== '' && cfg[k] !== v;\n            const iv = want.interval_s === '' || want.interval_s == null ? null : Number(want.interval_s);\n            if (differs('interval_s', iv)) fields.interval_s = { send: true, value: iv };\n            if (differs('dr', want.dr == null ? null : Number(want.dr))) fields.dr = { send: true, value: Number(want.dr) };\n            if (differs('tx_power', want.tx_power == null ? null : Number(want.tx_power))) fields.tx_power = { send: true, value: Number(want.tx_power) };\n            if (typeof want.confirmed === 'boolean' && cfg.confirmed !== want.confirmed) fields.confirmed = { send: true, value: want.confirmed };\n            if (fields.dr && cfg.adr !== false) fields.adr = { send: true, value: false };\n        }\n        const n = fields ? Object.keys(fields).length : 0;\n        const batch = n ? 'st' + Date.now().toString(36) : null;\n\n        const slot = Math.max(cfg.interval_s || 60, (fields && fields.interval_s && fields.interval_s.value) || 0) + 6;\n        flow.set('ex_pending_start', {\n            label: label, dv: dv, unit: a.doppler_unit || 'kHz', notes: a.notes || null, rp: rp,\n            batch: batch, n: n, since: Date.now(), deadline: Date.now() + (n * 2 * slot + 60) * 1000\n        });\n        return [null, {}, n ? { topic: 'send_config', batch: batch, payload: { fields: fields } } : null, {}];\n    }\n    case 'cancel_start': {\n        const ps = flow.get('ex_pending_start');\n        if (ps) { ps.cancel = true; flow.set('ex_pending_start', ps); }\n        return [null, {}];\n    }\n    case 'stop_run': {\n        const r = flow.get('ex_run');\n        if (!r) return fail('Nenhum teste em andamento.');\n        flow.set('ex_lastError', null);\n        return [{ topic: 'run_stopped', query: 'UPDATE test_runs SET ended_at = now() WHERE run_id = $1 RETURNING run_id', params: [r.run_id] }, null];\n    }\n    case 'refresh_runs':\n        return [{ topic: 'runs_list', query: flow.get('ex_q_runs') }, null];\n}\nreturn null;\n",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 440,
+        "wires": [
+            [
+                "ex_pg_read"
+            ],
+            [
+                "ex_fn_pub_test"
+            ],
+            [
+                "ex_fn_send_cfg"
+            ],
+            [
+                "ex_fn_pub_cfg",
+                "ex_fn_pub_live"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_prestart",
+        "type": "function",
+        "name": "Aguardar config → criar teste",
+        "func": "\n\nconst ps = flow.get('ex_pending_start');\nif (!ps) return null;\nconst cmds = flow.get('ex_cmds') || [];\nconst DONE = ['ACKED', 'REPORTED', 'APPLIED'];\n\nconst abort = (m) => {\n    flow.set('ex_pending_start', null);\n    flow.set('ex_lastError', m);\n    cmds.forEach(c => { if (ps.batch && c.batch === ps.batch && c.status === 'WAITING') c.status = 'CANCELED'; });\n    flow.set('ex_cmds', cmds);\n    return [null, {}, {}];\n};\n\nif (ps.cancel) return abort('Início do teste cancelado.');\n\nif (ps.batch) {\n    const mine = cmds.filter(c => c.batch === ps.batch);\n    if (!mine.length) {\n        if (Date.now() - ps.since > 4000) return abort('Configuração não enviada: ' + (flow.get('ex_cfg_error') || 'erro desconhecido'));\n        return [null, {}, null];\n    }\n    const bad = mine.find(c => c.status === 'REJECTED' || c.verify === 'fail' || (c.status === 'NACKED' && c.verify !== 'pending'));\n    if (bad) return abort('Teste não iniciado: \"' + bad.desc + '\" não foi confirmado pelo device (' + (bad.verifyNote || bad.status) + ').');\n    if (!mine.every(c => DONE.includes(c.status))) {\n        if (Date.now() > ps.deadline) return abort('Teste não iniciado: tempo esgotado aplicando a configuração. O device está transmitindo?');\n        return [null, {}, null];\n    }\n}\n\nconst t = flow.get('ex_target') || {};\nconst cfg = flow.get('ex_cfg') || {};\nconst st = (flow.get('ex_dev') || {})[t.devEui] || {};\nflow.set('ex_pending_start', null);\nflow.set('ex_lastError', null);\nreturn [{\n    topic: 'run_started',\n    query: 'INSERT INTO test_runs (label, doppler_value, doppler_unit, notes, dev_eui, cfg_interval_s, cfg_dr, cfg_tx_power, cfg_adr, cfg_confirmed, replay_period_s, dev_addr) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING *',\n    params: [ps.label, ps.dv, ps.unit, ps.notes, t.devEui,\n             cfg.interval_s ?? null, cfg.dr ?? null, cfg.tx_power ?? null, cfg.adr ?? null, cfg.confirmed ?? null,\n             ps.rp, st.devAddr || null]\n}, {}, null];\n",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 580,
+        "wires": [
+            [
+                "ex_pg_read"
+            ],
+            [
+                "ex_fn_pub_test"
+            ],
+            [
+                "ex_fn_pub_cfg"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_tpl_maint",
+        "type": "ui-template",
+        "group": "ex_g_maint",
+        "page": "",
+        "ui": "",
+        "name": "Manutenção",
+        "order": 1,
+        "width": "12",
+        "height": "0",
+        "head": "",
+        "format": "<template>\n  <div class=\"xm\">\n    <div class=\"xm-stats\" v-if=\"s\">\n      <div><span>Testes</span><b>{{ s.runs }}</b></div>\n      <div><span>Pacotes</span><b>{{ s.uplinks }}</b><em>{{ s.uplinks_free }} fora de teste</em></div>\n      <div><span>Quadros brutos (foff)</span><b>{{ s.rxpk }}</b></div>\n      <div><span>Comandos / reports</span><b>{{ s.cmds }} / {{ s.reports }}</b></div>\n      <div><span>Tamanho do banco</span><b>{{ s.db_size }}</b></div>\n      <div><span>CSV painel ChirpStack</span><b>{{ kb(st.csvSize) }}</b></div>\n    </div>\n\n    <div class=\"xm-actions\">\n      <button class=\"xm-btn\" @click=\"act('clear_screen')\" title=\"Limpa listas da tela; não apaga nada do banco\">🧹 Limpar tela</button>\n      <button class=\"xm-btn\" @click=\"ask('purge_free', 'Apagar todos os pacotes que NÃO pertencem a nenhum teste (e os dados brutos do gateway sem uso)?')\">🗑 Apagar pacotes fora de testes</button>\n      <button class=\"xm-btn\" @click=\"ask('rotate_csv', 'Arquivar o CSV do painel ChirpStack em archive/ e começar um arquivo novo?')\">📦 Arquivar CSV do painel ChirpStack</button>\n      <button class=\"xm-btn\" @click=\"act('backup')\">💾 Backup agora</button>\n    </div>\n\n    <div class=\"xm-danger\">\n      <b>Zerar banco do experimento</b>: apaga todos os testes e pacotes. Um backup é salvo antes automaticamente.\n      <div class=\"xm-row\">\n        <input class=\"xm-in\" v-model=\"confirmTxt\" placeholder=\"digite APAGAR\" :disabled=\"st.running\">\n        <button class=\"xm-btn xm-red\" :disabled=\"confirmTxt.trim().toUpperCase() !== 'APAGAR' || st.running\" @click=\"wipe\">⚠ Zerar tudo</button>\n      </div>\n      <div class=\"xm-small\" v-if=\"st.running\">Há um teste em andamento: finalize-o antes.</div>\n    </div>\n\n    <div v-if=\"st.msg\" class=\"xm-msg\" :class=\"st.msg.ok ? 'ok' : 'bad'\">{{ hhmmss(st.msg.t) }} · {{ st.msg.txt }}</div>\n    <div class=\"xm-small\" v-if=\"st.nBackups\">\n      Backups ({{ st.nBackups }}) em ~/experimento/backups: {{ st.backups.map(b => b.name + ' (' + kb(b.size) + ')').join(', ') }}\n    </div>\n    <div class=\"xm-small\">Para apagar um teste específico, use o 🗑 na tabela de testes.</div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() { return { st: {}, confirmTxt: '' } },\n  computed: { s() { return this.st.stats } },\n  watch: { msg(m) { this.apply(m) } },\n  mounted() { this.apply(this.msg); this.act('maint_stats') },\n  methods: {\n    apply(m) { if (m && m.payload && 'backups' in m.payload) this.st = m.payload },\n    act(topic, payload) { this.send({ topic: topic, payload: payload || {} }) },\n    ask(topic, q) { if (confirm(q)) this.act(topic) },\n    wipe() {\n      if (confirm('Zerar TODO o banco do experimento? (um backup será salvo antes)')) {\n        this.act('wipe_all', { confirm: this.confirmTxt })\n        this.confirmTxt = ''\n      }\n    },\n    kb(b) { return b == null ? '—' : b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.ceil(b / 1024) + ' kB' },\n    hhmmss(t) { return new Date(t).toLocaleTimeString('pt-BR') }\n  }\n}\n</script>\n\n<style>\n.xm { font-size: 14px; width: 100%; }\n.xm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; margin-bottom: 10px; }\n.xm-stats div { border: 1px solid rgba(128,128,128,.25); border-radius: 6px; padding: 4px 8px; display: flex; flex-direction: column; }\n.xm-stats span { font-size: 11px; opacity: .7; } .xm-stats b { font-size: 17px; } .xm-stats em { font-size: 11px; font-style: normal; opacity: .7; }\n.xm-actions { display: flex; flex-wrap: wrap; gap: 8px; }\n.xm-btn { padding: 7px 12px; border-radius: 6px; border: 1px solid rgba(128,128,128,.5); background: transparent; color: inherit; cursor: pointer; font-weight: 600; }\n.xm-btn:disabled { opacity: .4; cursor: default; }\n.xm-danger { margin-top: 12px; padding: 8px 10px; border: 1px solid rgba(198,40,40,.4); border-radius: 6px; font-size: 13px; }\n.xm-row { display: flex; gap: 8px; margin-top: 6px; }\n.xm-in { flex: 1; padding: 6px 8px; border: 1px solid rgba(128,128,128,.5); border-radius: 4px; background: rgb(var(--v-theme-surface)); color: rgb(var(--v-theme-on-surface)); }\n.xm-red { background: #c62828; color: #fff; border-color: transparent; }\n.xm-msg { margin-top: 10px; padding: 6px 8px; border-radius: 6px; font-weight: 600; }\n.xm-msg.ok { background: rgba(46,125,50,.12); color: #2e7d32; } .xm-msg.bad { background: rgba(198,40,40,.12); color: #c62828; }\n.xm-small { font-size: 12px; opacity: .7; margin-top: 6px; }\n</style>\n",
+        "storeOutMessages": false,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1180,
+        "y": 900,
+        "wires": [
+            [
+                "ex_fn_maint"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_maint",
+        "type": "function",
+        "name": "Ações de limpeza",
+        "func": "\n\nconst a = msg.payload || {};\nconst out = [null, null, null, null, null, null, null];\nconst say = (txt, ok) => { flow.set('ex_maint_msg', { t: Date.now(), txt: txt, ok: ok !== false }); out[2] = {}; };\nconst STATS = { topic: 'stats', query: flow.get('ex_q_stats') };\nconst ts = () => new Date().toISOString().replace(/[-:]/g, '').replace('T', '_').slice(0, 15);\nconst running = flow.get('ex_run');\n\nswitch (msg.topic) {\n    case 'maint_stats':\n        out[0] = STATS;\n        break;\n\n    case 'clear_screen': {\n\n        const keep = (flow.get('ex_cmds') || []).filter(c => c.status === 'QUEUED' || c.status === 'SENT' || c.verify === 'pending');\n        flow.set('ex_cmds', keep);\n        flow.set('ex_recent', []);\n        flow.set('ex_lastReport', null);\n        flow.set('ex_lastLog', null);\n        flow.set('ex_cfg_error', null);\n        flow.set('ex_last_finished', null);\n        flow.set('ex_lastError', null);\n        say('Tela limpa (os dados continuam no banco).');\n        out[3] = {}; out[4] = {}; out[5] = {};\n        break;\n    }\n\n    case 'delete_run': {\n        const id = Number(a.run_id);\n        if (!Number.isInteger(id)) { say('Teste inválido.', false); break; }\n        if (running && running.run_id === id) { say('Finalize o teste #' + id + ' antes de apagá-lo.', false); break; }\n        out[0] = { topic: 'deleted', label: 'Teste #' + id + ' apagado (com seus pacotes).', query: 'DELETE FROM test_runs WHERE run_id = $1', params: [id] };\n        break;\n    }\n\n    case 'purge_free':\n\n        out[0] = {\n            topic: 'deleted', label: 'Pacotes fora de teste e dados brutos órfãos apagados.',\n            query: \"DELETE FROM uplinks WHERE run_id IS NULL; \" +\n                   \"DELETE FROM gw_frames g WHERE received_at < now() - interval '1 minute' AND NOT EXISTS (SELECT 1 FROM uplinks u WHERE u.uplink_id = g.uplink_id); \" +\n                   \"DELETE FROM gw_rxpk x WHERE logged_at < now() - interval '1 minute' AND NOT EXISTS (SELECT 1 FROM gw_frames g WHERE g.phy_payload = x.phy_payload); \" +\n                   \"DELETE FROM config_reports WHERE received_at < now() - interval '1 minute' AND (cmd_id IS NULL OR cmd_id NOT IN (SELECT cmd_id FROM config_commands)); \" +\n                   \"DELETE FROM config_commands WHERE run_id IS NULL AND status NOT IN ('QUEUED', 'SENT');\"\n        };\n        break;\n\n    case 'backup':\n    case 'wipe_all': {\n        if (msg.topic === 'wipe_all') {\n            if (String(a.confirm || '').trim().toUpperCase() !== 'APAGAR') { say('Digite APAGAR para confirmar.', false); break; }\n            if (running) { say('Finalize o teste em andamento antes de zerar o banco.', false); break; }\n        }\n        const file = '/opt/tcc/experimento/backups/doppler_study_' + ts() + '.dump';\n        out[1] = {\n            maint: msg.topic, file: file,\n            payload: 'docker exec chirpstack-docker-postgres-1 pg_dump -U chirpstack -Fc doppler_study > ' + file\n        };\n        say('Gerando backup ' + file.split('/').pop() + '…');\n        break;\n    }\n\n    case 'rotate_csv': {\n        const src = '/opt/tcc/.node-red/chirpstack_data.csv';\n        const dst = '/opt/tcc/.node-red/archive/chirpstack_data_' + ts() + '.csv';\n        const header = 'time,deviceName,devEui,dr,fCnt,fPort,rssi,snr,freq,nodeId,sourcePacketSeq,payloadType,sensorDataValid,temp,humidity,soilMoisture,batteryMv,uptimeS,gapSeconds,missedThisMsg,missedTotal\\n';\n        try {\n            fs.mkdirSync('/opt/tcc/.node-red/archive', { recursive: true });\n            fs.renameSync(src, dst);\n            fs.writeFileSync(src, header);\n            say('CSV do painel ChirpStack arquivado em archive/' + dst.split('/').pop() + ' e reiniciado.');\n        } catch (e) {\n            say('Falha ao arquivar o CSV: ' + e.message, false);\n        }\n        break;\n    }\n}\nreturn out;\n",
+        "outputs": 7,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "fs",
+                "module": "fs"
+            }
+        ],
+        "x": 400,
+        "y": 900,
+        "wires": [
+            [
+                "ex_pg_maint"
+            ],
+            [
+                "ex_exec_backup"
+            ],
+            [
+                "ex_fn_pub_maint"
+            ],
+            [
+                "ex_fn_pub_cfg"
+            ],
+            [
+                "ex_fn_pub_live"
+            ],
+            [
+                "ex_fn_pub_test"
+            ],
+            [
+                "ex_fn_test_cmd"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_exec_backup",
+        "type": "exec",
+        "name": "pg_dump (backup)",
+        "command": "",
+        "addpay": "payload",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "120",
+        "winHide": false,
+        "oldrc": false,
+        "x": 640,
+        "y": 960,
+        "wires": [
+            [],
+            [],
+            [
+                "ex_fn_maint_result"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_pg_maint",
+        "type": "postgresql",
+        "name": "Manutenção (doppler_study)",
+        "query": "",
+        "postgreSQLConfig": "ex_pg",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 640,
+        "y": 900,
+        "wires": [
+            [
+                "ex_fn_maint_result"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_maint_result",
+        "type": "function",
+        "name": "Resultado da limpeza",
+        "func": "\n\nconst out = [null, {}, null, null, null, null];\nconst say = (txt, ok) => flow.set('ex_maint_msg', { t: Date.now(), txt: txt, ok: ok !== false });\nconst again = () => ({ topic: 'stats', query: flow.get('ex_q_stats') });\n\nif (msg.maint) {\n\n    const code = msg.payload && typeof msg.payload === 'object' ? msg.payload.code : msg.payload;\n    const name = msg.file.split('/').pop();\n    if (code !== 0) {\n        say('Backup falhou (código ' + code + '). Nada foi apagado.', false);\n        return out;\n    }\n    if (msg.maint === 'backup') {\n        say('Backup salvo: ' + name);\n        return out;\n    }\n    say('Backup salvo (' + name + '). Zerando o banco…');\n    out[0] = {\n        topic: 'wiped',\n        query: 'TRUNCATE test_runs, uplinks, gw_frames, gw_rxpk, config_commands, config_reports RESTART IDENTITY CASCADE',\n        file: name\n    };\n    return out;\n}\n\nswitch (msg.topic) {\n    case 'stats':\n        flow.set('ex_maint_stats', (msg.payload && msg.payload[0]) || null);\n        break;\n    case 'deleted':\n        say(msg.label);\n        flow.set('ex_last_finished', null);\n        out[0] = again();\n        out[4] = {};\n        out[5] = { topic: 'refresh_runs' };\n        break;\n    case 'wiped':\n        flow.set('ex_cmds', []);\n        flow.set('ex_recent', []);\n        flow.set('ex_lastReport', null);\n        flow.set('ex_run_summary', null);\n        flow.set('ex_last_finished', null);\n        flow.set('ex_lastError', null);\n        say('Banco zerado. Backup em ~/experimento/backups/' + msg.file);\n        out[0] = again();\n        out[2] = {}; out[3] = {}; out[4] = {};\n        out[5] = { topic: 'refresh_runs' };\n        break;\n}\nreturn out;\n",
+        "outputs": 6,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 880,
+        "y": 900,
+        "wires": [
+            [
+                "ex_pg_maint"
+            ],
+            [
+                "ex_fn_pub_maint"
+            ],
+            [
+                "ex_fn_pub_cfg"
+            ],
+            [
+                "ex_fn_pub_live"
+            ],
+            [
+                "ex_fn_pub_test"
+            ],
+            [
+                "ex_fn_test_cmd"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_pub_maint",
+        "type": "function",
+        "name": "Estado: manutenção",
+        "func": "const size = (f) => { try { return fs.statSync(f).size; } catch (e) { return null; } };\nlet backups = [];\ntry {\n    const d = '/opt/tcc/experimento/backups';\n    backups = fs.readdirSync(d).filter(f => f.endsWith('.dump')).sort().reverse()\n        .map(f => ({ name: f, size: size(d + '/' + f) }));\n} catch (e) { }\nreturn {\n    payload: {\n        stats: flow.get('ex_maint_stats') || null,\n        csvSize: size('/opt/tcc/.node-red/chirpstack_data.csv'),\n        backups: backups.slice(0, 5),\n        nBackups: backups.length,\n        running: !!flow.get('ex_run'),\n        msg: flow.get('ex_maint_msg') || null,\n        t: Date.now()\n    }\n};\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "fs",
+                "module": "fs"
+            }
+        ],
+        "x": 1000,
+        "y": 960,
+        "wires": [
+            [
+                "ex_tpl_maint"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_catch_maint",
+        "type": "catch",
+        "name": "Erro na limpeza",
+        "scope": [
+            "ex_pg_maint"
+        ],
+        "uncaught": false,
+        "x": 640,
+        "y": 1020,
+        "wires": [
+            [
+                "ex_fn_maint_err"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_maint_err",
+        "type": "function",
+        "name": "Mostrar erro",
+        "func": "flow.set('ex_maint_msg', { t: Date.now(), txt: 'Erro no banco: ' + ((msg.error && msg.error.message) || ''), ok: false });\nreturn {};\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 880,
+        "y": 1020,
+        "wires": [
+            [
+                "ex_fn_pub_maint"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_http_runs",
+        "type": "http in",
+        "name": "GET /experimento/export/runs.csv",
+        "url": "/experimento/export/runs.csv",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 170,
+        "y": 680,
+        "wires": [
+            [
+                "ex_fn_exp_runs"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_http_run",
+        "type": "http in",
+        "name": "GET /experimento/export/run/:id",
+        "url": "/experimento/export/run/:id",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 170,
+        "y": 720,
+        "wires": [
+            [
+                "ex_fn_exp_run"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_http_up",
+        "type": "http in",
+        "name": "GET /experimento/export/uplinks.csv",
+        "url": "/experimento/export/uplinks.csv",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 170,
+        "y": 760,
+        "wires": [
+            [
+                "ex_fn_exp_up"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_http_phy",
+        "type": "http in",
+        "name": "GET /experimento/export/phy/:id",
+        "url": "/experimento/export/phy/:id",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 170,
+        "y": 800,
+        "wires": [
+            [
+                "ex_fn_exp_phy"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_exp_phy",
+        "type": "function",
+        "name": "Query: quadros físicos",
+        "func": "\nconst id = String(msg.req.params.id || '');\nif (!/^\\d+$/.test(id)) {\n    msg.statusCode = 400;\n    msg.payload = 'Use /experimento/export/phy/<run_id>';\n    return [null, msg];\n}\nmsg.query = 'SELECT * FROM run_phy_frames WHERE run_id = $1 ORDER BY id';\nmsg.params = [Number(id)];\nmsg.filename = 'doppler_teste_' + id + '_phy.csv';\nreturn [msg, null];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 800,
+        "wires": [
+            [
+                "ex_pg_export"
+            ],
+            [
+                "ex_http_resp"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_exp_runs",
+        "type": "function",
+        "name": "Query: resumo",
+        "func": "msg.query = 'SELECT * FROM run_summary ORDER BY run_id';\nmsg.filename = 'doppler_resumo_testes.csv';\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 680,
+        "wires": [
+            [
+                "ex_pg_export"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_exp_run",
+        "type": "function",
+        "name": "Query: pacotes do teste",
+        "func": "const id = String(msg.req.params.id || '').replace(/\\.csv$/, '');\nif (id === 'all') {\n    msg.query = 'SELECT * FROM uplinks_full WHERE run_id IS NOT NULL ORDER BY run_id, id';\n    msg.filename = 'doppler_todos_testes_uplinks.csv';\n} else if (/^\\d+$/.test(id)) {\n    msg.query = 'SELECT * FROM uplinks_full WHERE run_id = $1 ORDER BY id';\n    msg.params = [Number(id)];\n    msg.filename = 'doppler_teste_' + id + '.csv';\n} else {\n    msg.statusCode = 400;\n    msg.payload = 'Use /experimento/export/run/<run_id> ou /experimento/export/run/all';\n    return [null, msg];\n}\nreturn [msg, null];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 720,
+        "wires": [
+            [
+                "ex_pg_export"
+            ],
+            [
+                "ex_http_resp"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_exp_up",
+        "type": "function",
+        "name": "Query: todos os pacotes",
+        "func": "\nconst q = msg.req.query || {};\nconst where = [], params = [];\nif (q.from) { params.push(q.from); where.push('received_at >= $' + params.length); }\nif (q.to) { params.push(q.to); where.push('received_at < $' + params.length); }\nmsg.query = 'SELECT * FROM uplinks_full' + (where.length ? ' WHERE ' + where.join(' AND ') : '') + ' ORDER BY id';\nmsg.params = params;\nmsg.filename = 'doppler_uplinks.csv';\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 760,
+        "wires": [
+            [
+                "ex_pg_export"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_pg_export",
+        "type": "postgresql",
+        "name": "Exportar (doppler_study)",
+        "query": "",
+        "postgreSQLConfig": "ex_pg",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 640,
+        "y": 720,
+        "wires": [
+            [
+                "ex_fn_csv"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_csv",
+        "type": "function",
+        "name": "Montar CSV",
+        "func": "const rows = Array.isArray(msg.payload) ? msg.payload : [];\nconst cols = rows.length ? Object.keys(rows[0]).filter(k => k !== 'raw') : ['sem_dados'];\nfunction cell(v) {\n    if (v === null || v === undefined) return '';\n    if (typeof v === 'object' && typeof v.toISOString === 'function') v = v.toISOString();\n    else if (typeof v === 'object') v = JSON.stringify(v);\n    v = String(v);\n    return /[\",\\n;]/.test(v) ? '\"' + v.replace(/\"/g, '\"\"') + '\"' : v;\n}\nmsg.payload = [cols.join(',')].concat(rows.map(r => cols.map(c => cell(r[c])).join(','))).join('\\n') + '\\n';\nmsg.headers = { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename=\"' + (msg.filename || 'export.csv') + '\"' };\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 720,
+        "wires": [
+            [
+                "ex_http_resp"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_http_resp",
+        "type": "http response",
+        "name": "Download",
+        "statusCode": "",
+        "headers": {},
+        "x": 1020,
+        "y": 720,
+        "wires": [],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_catch_exp",
+        "type": "catch",
+        "name": "Erro na exportação",
+        "scope": [
+            "ex_pg_export"
+        ],
+        "uncaught": false,
+        "x": 640,
+        "y": 780,
+        "wires": [
+            [
+                "ex_fn_exp_err"
+            ]
+        ],
+        "z": "ex_tab"
+    },
+    {
+        "id": "ex_fn_exp_err",
+        "type": "function",
+        "name": "HTTP 500",
+        "func": "msg.statusCode = 500;\nmsg.payload = 'Erro ao consultar o banco: ' + ((msg.error && msg.error.message) || '');\nmsg.headers = { 'Content-Type': 'text/plain; charset=utf-8' };\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 780,
+        "wires": [
+            [
+                "ex_http_resp"
+            ]
+        ],
+        "z": "ex_tab"
+    }
+]

@@ -1,0 +1,32 @@
+orbita,n,populacao,nativa,politica,protecao,variante,freq_MHz,visibilidade_sat_min,sessao_sat_min,ociosos_sat_min,oportunidades_grupos,contatos_com_chamada,contatos_sem_chamada,replica,seed,ppm,rec,payload_B,SF_sensor,calibracao,sens_beacon_dBm,tentativas_sessao_media,tentativas_sessao_max,capacidade
+crescimento,10,100,False,S2,PT,visibilidade_grupos,915,3832,894,2938,929,894,35,,,,,,,,,,,
+crescimento,10,100,False,S1,PT,principal,915,3832,894,2938,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,9.607383,34,48
+crescimento,10,100,False,S2,PT,principal,915,3832,894,2938,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,9.607383,34,48
+crescimento,10,100,False,S3,PT,principal,915,3832,894,2938,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,21.73714,34,48
+crescimento,10,100,True,S1,PT,principal,915,3746,820,2926,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,10.54634,34,48
+crescimento,10,100,True,S2,PT,principal,915,3746,820,2926,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,10.54634,34,48
+crescimento,10,100,True,S3,PT,principal,915,3746,820,2926,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,23.00366,34,48
+crescimento,10,1000,False,S1,PT,principal,915,4030,2371,1659,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,20.74568,48,48
+crescimento,10,1000,False,S2,PT,principal,915,4030,2371,1659,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,20.74568,48,48
+crescimento,10,1000,False,S3,PT,principal,915,4030,2371,1659,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,34.25137,48,48
+crescimento,10,200,False,S1,PT,principal,915,3944,1327,2617,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,12.78824,40,48
+crescimento,10,200,False,S2,PT,principal,915,3944,1327,2617,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,12.78824,40,48
+crescimento,10,200,False,S3,PT,principal,915,3944,1327,2617,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,27.43632,40,48
+crescimento,10,3000,False,S2,PT,visibilidade_grupos,915,4052,2719,1333,15212,2719,12493,,,,,,,,,,,
+crescimento,10,3000,False,S1,PT,principal,915,4052,2719,1333,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,24.39904,48,48
+crescimento,10,3000,False,S2,PT,principal,915,4052,2719,1333,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,24.39904,48,48
+crescimento,10,3000,False,S3,PT,principal,915,4052,2719,1333,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,37.12578,48,48
+crescimento,41,3000,False,S2,PT,visibilidade_grupos,915,4052,2719,1333,15212,2719,12493,,,,,,,,,,,
+crescimento,57,3000,False,S2,PT,visibilidade_grupos,915,4052,2719,1333,15212,2719,12493,,,,,,,,,,,
+demonstrador,10,100,False,S1,PT,principal,915,1374,303,1071,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,12.32673,34,48
+demonstrador,10,100,False,S2,PT,principal,915,1374,303,1071,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,12.32673,34,48
+demonstrador,10,100,False,S3,PT,principal,915,1374,303,1071,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,22.05611,34,48
+demonstrador,10,1000,False,S1,PT,principal,915,1444,838,606,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,22.91885,48,48
+demonstrador,10,1000,False,S2,PT,principal,915,1444,838,606,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,22.91885,48,48
+demonstrador,10,1000,False,S3,PT,principal,915,1444,838,606,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,32.26253,48,48
+demonstrador,10,200,False,S1,PT,principal,915,1416,459,957,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,16.01743,40,48
+demonstrador,10,200,False,S2,PT,principal,915,1416,459,957,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,16.01743,40,48
+demonstrador,10,200,False,S3,PT,principal,915,1416,459,957,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,27.0915,40,48
+demonstrador,10,3000,False,S1,PT,principal,915,1452,936,516,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,23.98718,48,48
+demonstrador,10,3000,False,S2,PT,principal,915,1452,936,516,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,23.98718,48,48
+demonstrador,10,3000,False,S3,PT,principal,915,1452,936,516,,,,0,2.026113e+07,20,B,7,12,"HIL 868,1 MHz transferido a 915 MHz",-132,36.46688,48,48

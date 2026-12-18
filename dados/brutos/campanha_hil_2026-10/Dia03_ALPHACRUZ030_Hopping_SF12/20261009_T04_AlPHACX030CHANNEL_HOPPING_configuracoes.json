@@ -1,0 +1,76 @@
+{
+  "experiment_id": "20261009_T04_AlPHACX030CHANNEL_HOPPING",
+  "relay": {
+    "uri": "local:",
+    "center_hz": "868300000",
+    "fs": "1000000",
+    "rf_bw": "1000000",
+    "sf": "12",
+    "bw_hz": "125000",
+    "cr": "1",
+    "payload_len": "51",
+    "join_len": "23",
+    "dl_len": "33",
+    "preamble": "8",
+    "rx1_delay_s": "1.0",
+    "join_delay_s": "5.0",
+    "margin_ms": "50",
+    "hang_ms": "5",
+    "lat_ms": "5",
+    "dl_blind": "1",
+    "holdoff_ms": "150",
+    "up_rx": "0",
+    "up_tx": "1",
+    "dn_rx": "1",
+    "dn_tx": "0",
+    "rx_gain_up": "28",
+    "rx_gain_dn": "40",
+    "tx_gain_up": "-25",
+    "tx_gain_dn": "-30",
+    "thr_up": "-40",
+    "thr_dn": "-50",
+    "scale_up": "8.0",
+    "scale_dn": "4.0",
+    "block": "512",
+    "udp_port": "5005",
+    "status_s": "5",
+    "rx_only": 0
+  },
+  "connection": {
+    "udp_host": "192.168.2.1",
+    "udp_port": 5005
+  },
+  "rx_calibration_offset_db": {
+    "rx1": 0,
+    "rx2": 0
+  },
+  "doppler": {
+    "kind": "zero"
+  },
+  "csv": {
+    "direction": "both",
+    "from_s": "0",
+    "to_s": null,
+    "speedup": "1",
+    "end": "zero",
+    "at": "0",
+    "carrier_hz": null,
+    "power_mode": "relative",
+    "ptx_node_dbm": "22",
+    "gtx_ground_dbi": "3.5",
+    "grx_satellite_dbi": "8",
+    "misc_losses_db": "6",
+    "extra_loss_db": "0",
+    "reference_lab_rssi_dbm": "",
+    "name": "pass_030_channel.csv"
+  },
+  "power": {
+    "power_mode": "relative",
+    "ptx_node_dbm": 22,
+    "gtx_ground_dbi": 3.5,
+    "grx_satellite_dbi": 8,
+    "misc_losses_db": 6,
+    "extra_loss_db": 0,
+    "reference_lab_rssi_dbm": ""
+  }
+}

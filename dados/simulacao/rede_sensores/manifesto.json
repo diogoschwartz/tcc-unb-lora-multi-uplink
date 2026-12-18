@@ -1,0 +1,554 @@
+{
+  "versao": "climate-cerrado-1.0",
+  "python": "3.12.3",
+  "dependencias": {
+    "numpy": "2.4.1",
+    "pandas": "3.0.0",
+    "scipy": "1.17.0",
+    "numba": "0.64.0",
+    "skyfield": "1.55",
+    "sgp4": "2.27",
+    "matplotlib": "3.10.8",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "pyshp": "3.1.9"
+  },
+  "semente": 20261127,
+  "ano": 2027,
+  "arquivo_config": "config.json",
+  "produtos": [
+    {
+      "arquivo": "results/internet-climatica/cerrado/captura-dirigida.csv",
+      "bytes": 1556,
+      "sha256": "23fa2a2eedea614b14c584df132d4e8e139e7b5db926f5c2c900c28da1d57577"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/config.json",
+      "bytes": 2414,
+      "sha256": "12459835cc449cf9bfccd715350a2f43d4eed605ba0809f38d4004d98a3678bc"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/curva-health-check.csv",
+      "bytes": 49394,
+      "sha256": "cbc2eb3d99ad0e26a7ad0e9b4c0d78bf6cc984e38882094cc980c72273ec4cf8"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/dados/Biomas_250mil.zip",
+      "bytes": 15007345,
+      "sha256": "1d8a4d860d9c203b10ef41dd0701ced2e389ad86442e23a815a7cccdc98ca0c5"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/dados/amostragem.json",
+      "bytes": 562,
+      "sha256": "ec51dfccd9746473e6e946abc2717e5e2f7968ec7df2d523f91acde6c4d225d5"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/dados/cerrado.geojson",
+      "bytes": 14313745,
+      "sha256": "a98aaeb313b483902d486afa93b58a227312384aaace7ddeff8bb5ab64f5a1d0"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/dados/janelas-crescimento-r2.npz",
+      "bytes": 5229657,
+      "sha256": "0d1e991bc4cfa234c422444549761355de799cd689c62465f2e305c7ed0692a6"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/dados/janelas-crescimento.npz",
+      "bytes": 34974914,
+      "sha256": "ae84ec2ea1adcac4996afc9437064436f60b61e0c82c155684b3dda2d072a145"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/dados/janelas-demonstrador-r2.npz",
+      "bytes": 1507924,
+      "sha256": "a762e1fada1339000e69d16a81bd21352f240595d7412773d60e4e22a6703d50"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/dados/janelas-demonstrador.npz",
+      "bytes": 10061000,
+      "sha256": "f7fb2dd70b6117f19ab3a1c5092d33d3ef8c9644b5d77531dda9609cc8581ee8"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/dados/sensores-com-estratos.csv",
+      "bytes": 1885984,
+      "sha256": "1c6e9a6701c8aef157db6e5d99d023e270c48d5f01dbe6db311c7b3e5c22005d"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/dados/sensores-realizacao2.csv",
+      "bytes": 97240,
+      "sha256": "c8cc063e2919d3153231409e95dc3abae5a72b615e8533fe23ff48ba23a7d09a"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/dados/sensores.csv",
+      "bytes": 664431,
+      "sha256": "0b09ab3c0a9eddcc034f2fb8ce388ae77778b02b7675f4ba2d0b142349624229"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/dados/torres-41.csv",
+      "bytes": 1299,
+      "sha256": "c60b5ef450ff19f533bdefa4abe50381c691625dfddd484e580466a5eb4046f0"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/dados/vege_area.zip",
+      "bytes": 371774663,
+      "sha256": "38f05c7f9b4abcacb9aa41c35955ad67dd0a7290a3a949d584380401b2f13fa2"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/estratos.csv",
+      "bytes": 2059,
+      "sha256": "27de256acf2327c979fb511023b0152d1e88a6943b9dae73159e1b8fd7e2df64"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/figuras/health-check-e-carga.pdf",
+      "bytes": 36615,
+      "sha256": "b6fe47ea2c0c6a579915f4b882fa5e4eb3182735b57e38e65bead0bf78e4fcb1"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/figuras/mapa-sensores-e-rajadas.pdf",
+      "bytes": 448370,
+      "sha256": "b2b23a0a013308b4e5af705e9afb9df42462a65c278e0abaec6f38f76d9eefb6"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/figuras/politica-rajada-regional.pdf",
+      "bytes": 25650,
+      "sha256": "884b9c614c83deea8e54adfbd61a203ec33fd9168bdb04769e9d7f82a8e26df3"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/geometria-nos-crescimento-r2.csv",
+      "bytes": 79946,
+      "sha256": "f49fd7a22c92d8e6eb4cf56b7f729f7d2f5f42ea4fa59f560c18d29458bef2bd"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/geometria-nos-crescimento.csv",
+      "bytes": 548946,
+      "sha256": "462cf6f996433e160630de942416d78517ffbe59857d0ba7a28a12ab2da4dfe2"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/geometria-nos-demonstrador-r2.csv",
+      "bytes": 76946,
+      "sha256": "eb5872dbd5070fcf732e9e940d0036c262979b8a0553a02f13e6bbacc221f4fe"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/geometria-nos-demonstrador.csv",
+      "bytes": 528946,
+      "sha256": "30bcf6acdc4ba466e81d4e4334d28db372232b00b9c279b9d08b635374f48454"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/conferencia.log",
+      "bytes": 186,
+      "sha256": "5936ce0b43fffa0d375ae76878014b8d0b5268d9db268ccb40cdcc5aba78d9df"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/figuras-iniciais.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/geometria.log",
+      "bytes": 958,
+      "sha256": "68b07db1b0dccc37f793e9ed2cb14c7eb757e6fdc21eab13099c9869ebac5929"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/periodico-crescimento.log",
+      "bytes": 1152,
+      "sha256": "81ac1d3b03625d85fc73942a36977640a0ac68bb4aac723aa84b466dcce7507b"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/periodico-demonstrador.log",
+      "bytes": 1146,
+      "sha256": "8adaebb05fed06a30fb8f709b9fcd41427894b508da60e9df669d32756161c53"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/principal-crescimento.log",
+      "bytes": 3831,
+      "sha256": "1663fdcda5d0a5dcd6a40e7dbddef4587419facb916dfc255e8fbd61a82bb93f"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/principal-demonstrador.log",
+      "bytes": 3807,
+      "sha256": "0edde62cf986161903ec0e560a88869e397b59838f67b11dcf69188e71f3c536"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/rajada-crescimento.log",
+      "bytes": 36739,
+      "sha256": "1fc7e05a1460d85aeb066db6d19ba444b77818249290d0ae7058005d4cd656a9"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/rajada-demonstrador.log",
+      "bytes": 36587,
+      "sha256": "1909e2f69dea866ef5e1a1889f9903b542adab82af4a5ee7d0cfb205a96bdcb9"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/relatorio.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/sensibilidade-crescimento.log",
+      "bytes": 1492,
+      "sha256": "ca9d3b340cb320eea3bce2d4ac655716901bf6496dc743ffecfd3a237a4db54c"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/sensibilidade-demonstrador.log",
+      "bytes": 1484,
+      "sha256": "a31f1de0ed61137ceea45cfa283b4efc781f4c4eea65188fbac4ed3bba2a21ba"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/stress-crescimento.log",
+      "bytes": 368,
+      "sha256": "200f1dee6c83600460464619147374c75273904616abb101a834f6c20ec27965"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/stress-demonstrador.log",
+      "bytes": 366,
+      "sha256": "96b78254def22e9ab411d53613ae68291346a130fe8f9d43686591d1cdcd91a4"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/validacao.log",
+      "bytes": 199,
+      "sha256": "5208aa6809e5d484aaacef4d6d350233e3d3d8977826875e79801e473d1060a3"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/logs/vegetacao.log",
+      "bytes": 219,
+      "sha256": "96608ff606a9ebf42ba076e046e49f01fbc91b42d2aec3ba58e0aae603c054c7"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/perdas-elevacao.csv",
+      "bytes": 70540,
+      "sha256": "16b23d451021b560153e97cec0c36de69b381d929a17c7b382d4357f94958304"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/perdas-sensibilidade-elevacao.csv",
+      "bytes": 53433,
+      "sha256": "6b209d615a0b88e0e43bd03f7aceed48cee48a9c3a2c80a75f6cc9113134c505"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/periodico-crescimento-cenarios.csv",
+      "bytes": 9353,
+      "sha256": "a0ab9369a0184128fc3311e7d3a4aad333453d39562cc3f7df7f7f307383506c"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/periodico-crescimento-passagens.csv",
+      "bytes": 1697573,
+      "sha256": "cf6454e4891efbac2a97764d6d02b4f4e25470ed52026915a9fc5b5f87ed6136"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/periodico-crescimento-torres.csv",
+      "bytes": 33903826,
+      "sha256": "ba1882076404ff4c884a3b0a052fab5eb688dbfac3e45bb7c10fe1e02a76794c"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/periodico-demonstrador-cenarios.csv",
+      "bytes": 9074,
+      "sha256": "dbc39c791f399c9144321a72fa82a5319acf7bbfd5fff47edc63612cc3110c81"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/periodico-demonstrador-passagens.csv",
+      "bytes": 591533,
+      "sha256": "fc7f8f0b9fe8731f2645cee07185a6a32f42e23e92a139c71bf1d2cd3a4f5026"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/periodico-demonstrador-torres.csv",
+      "bytes": 10590948,
+      "sha256": "ea516598242bc842d2d14e2e85c3099f6d598d5300ec5e27c71ecd0e70e5b9ae"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/preparar.py",
+      "bytes": 6132,
+      "sha256": "14eba5f95073bd255e360189f12aa8b662c24f0909ce37266de9df72aaf4365e"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/principal-crescimento-cenarios.csv",
+      "bytes": 27822,
+      "sha256": "ba893e4a05df8d4ca19a5cda2f7b6d84c8e66ffe8b412492751297a03355e118"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/principal-crescimento-passagens.csv",
+      "bytes": 2679690,
+      "sha256": "bd6f64c0a55f566ee411dbfadc43dfb6816b5b25b29e5af2032f5920223d8038"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/principal-crescimento-torres.csv",
+      "bytes": 68440041,
+      "sha256": "0201bf7a51b614347164b61775ac07a6818c6e3effd630e504b8daa0268719e7"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/principal-demonstrador-cenarios.csv",
+      "bytes": 26614,
+      "sha256": "400910b713ca6b908069c8a50c24d67033e66ce652d27e8c907a881bb5a92c04"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/principal-demonstrador-passagens.csv",
+      "bytes": 922964,
+      "sha256": "e5eb809e0b54afe5d837d353e513f4c326586bc4846fa58e7e280aa41cb43de1"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/principal-demonstrador-torres.csv",
+      "bytes": 21161564,
+      "sha256": "37e9a9b3fc0fd9f75025fc21c057da0cbc119a193b3d2daf8b56ee984f43e257"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/prompt.md",
+      "bytes": 20030,
+      "sha256": "6c6f60bb40c5f35c194804a9d84bf8fc561c65fa0b59253f087c92aa304ac7ce"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/rajada-crescimento-cenarios.csv",
+      "bytes": 195608,
+      "sha256": "378e9656a38df13c6549d284ee312aa75a5d93bfad04b33dee435cd6e619ef9d"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/rajada-crescimento-eventos.csv",
+      "bytes": 1042230,
+      "sha256": "3ae0cbe9f42ebface83155ff8e01c672c8a03b0481824bfe4ca20f853fd89413"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/rajada-crescimento-torres.csv",
+      "bytes": 495558244,
+      "sha256": "126866971b872788b2971dbd685cc4fbd0ae7314e723eed233cdd25c5426a693"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/rajada-demonstrador-cenarios.csv",
+      "bytes": 192627,
+      "sha256": "6ae5edfb74f9a3f2556d8cf576cfde4446f804bc8d9345e730302c6f4717da80"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/rajada-demonstrador-eventos.csv",
+      "bytes": 1033839,
+      "sha256": "bac3661de288a78a4c04af7d84564eafcbb119b78d5c240726824565b3770fc9"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/rajada-demonstrador-torres.csv",
+      "bytes": 153604351,
+      "sha256": "387b7c26e09ed9ba837f431d15fcd8855b0157906e701876669971c3353181d1"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/rajadas-resumo-e-ic.csv",
+      "bytes": 107570,
+      "sha256": "bdd85dec82edc4ffc25189d2dd90a5dec8ffca78c6db7362bef3bf6aa531ddf0"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/relatorio.py",
+      "bytes": 36889,
+      "sha256": "1ba0c0b9d09bc848025ac08d12faa2ab43ab00a3f92e21585c5ce073700c991b"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/resumo.md",
+      "bytes": 17661,
+      "sha256": "a200599badec1241f073019ef405c53f6ac63397f348f9c0cb799530c7d5fbfa"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/sensibilidade-crescimento-cenarios.csv",
+      "bytes": 11053,
+      "sha256": "5c0f8096937c708889eb3fc60397ca44d4009cbc5ee4591251004700588fa2ba"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/sensibilidade-crescimento-passagens.csv",
+      "bytes": 1600731,
+      "sha256": "6fa4a5e4d92f8ac5428cbbcb9eac3fb87c513a9393cc1207a49a38887481ec0b"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/sensibilidade-crescimento-torres.csv",
+      "bytes": 27330589,
+      "sha256": "ebf5ba97da83da912cad93eea89c8511af329920f81bc510928983d273bc3231"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/sensibilidade-demonstrador-cenarios.csv",
+      "bytes": 10569,
+      "sha256": "b38b3299d9605361ee5efd451a2344edabcfe349fd6b58918eb4e27d0a2f0a76"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/sensibilidade-demonstrador-passagens.csv",
+      "bytes": 552184,
+      "sha256": "a8cd8811e9f9a61239589e52fffdc7220f328eaa9b0a226c5a597de7c9b0585f"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/sensibilidade-demonstrador-torres.csv",
+      "bytes": 8447712,
+      "sha256": "9973e982ed33aa20042965fb0f9f49dd4cf2b7381f6a714d9358d7160f4faf35"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/simulacao.py",
+      "bytes": 29402,
+      "sha256": "a655071e066be86cd6adc182a08165000d2364496c395ec73764dcca4dc50c2d"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/stress-crescimento-cenarios.csv",
+      "bytes": 3505,
+      "sha256": "b2b48b6cbbf26da0eb1336e2faa319005003aa69a9cf3748115c51447334ace9"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/stress-crescimento-passagens.csv",
+      "bytes": 796518,
+      "sha256": "2bacf13ba7792f7dab1cdb1c92278088cd5dfb042e49330c8034765c9a3299a9"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/stress-crescimento-torres.csv",
+      "bytes": 6760313,
+      "sha256": "eb4f7af191d4ad0ab616084bedd51e7ca73e6491c8525681ad774a5a03f1594e"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/stress-demonstrador-cenarios.csv",
+      "bytes": 3355,
+      "sha256": "1f695da04c27f67bebc8837b8cd6166e4071154768951dab0a7e7df68c14e4cc"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/stress-demonstrador-passagens.csv",
+      "bytes": 270234,
+      "sha256": "5f5ce4bb2101d67bf89e79ec4c0a8be1d81aea775309d887d3ddada3d43de862"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/stress-demonstrador-torres.csv",
+      "bytes": 2089255,
+      "sha256": "55c01edb9580d77701af931c4a301afa7506f8697b1204152b6cfe041e0e9a88"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/trade-off.csv",
+      "bytes": 24016,
+      "sha256": "5d9181559e5e9956f2fb37ee42cee7fc8be6b2ac5505af719d3cc6c4b8153dd8"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/validacao-aloha.csv",
+      "bytes": 201,
+      "sha256": "41d0f37d0d90f41a769d543034185864120cb728c74b5ebe643b01e5bd285aae"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/validacao-linha-base.csv",
+      "bytes": 664,
+      "sha256": "ebab09e06958c8ccfd2017feab2a13d99a5a3208a365d454e5f0546fd6412abc"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/vegetacao.py",
+      "bytes": 4124,
+      "sha256": "f231937f41ff0af4c2bf941d790513b91cdc3122ac4fede92609229b0151a969"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/verificacao-geometria.csv",
+      "bytes": 972,
+      "sha256": "46082f3e07723c9d018efd323293da9bfe9a9a7801359a37611fb3a6168ca046"
+    },
+    {
+      "arquivo": "results/internet-climatica/cerrado/verificar.py",
+      "bytes": 3966,
+      "sha256": "248f83e3f7f1f22766dbeead5ecb207a6c7fd17ea392548ef5c9bfa2e403414c"
+    }
+  ],
+  "entradas_anteriores": [
+    {
+      "arquivo": "Perceive-Rodada05/dados_bancada/channel_passes_summary.csv",
+      "bytes": 22176,
+      "sha256": "161f3fc1e135a838f96e79236bdaa50e4721045d6930479ddff80518b67a7bd6"
+    },
+    {
+      "arquivo": "Perceive-Rodada05/dados_bancada/pdr_by_abs_rate_bin.csv",
+      "bytes": 869,
+      "sha256": "419d219431de2122b56ad30c947606e48f983b4e6faa1807460418276585fde6"
+    },
+    {
+      "arquivo": "Perceive-Rodada05/dados_bancada/pdr_perda_relativa.csv",
+      "bytes": 203,
+      "sha256": "599033054ad6ec6a7ec0e52e4ddc3d2ef48a9301cc9b1b94521694e763c8041f"
+    },
+    {
+      "arquivo": "results/internet-climatica/concorrencia-sf12.csv",
+      "bytes": 699,
+      "sha256": "b7658b73d747eb4c5dd0525ba2d1f675aff18f212cc28b1f9cde2e078dd5ff58"
+    },
+    {
+      "arquivo": "results/internet-climatica/triagem.py",
+      "bytes": 2324,
+      "sha256": "653fbfc25326151e22fdd5a51f24e85dccae9ea0012e503e47c3d7dd5cbe43ff"
+    },
+    {
+      "arquivo": "results/rodada03/scripts/rodada.py",
+      "bytes": 10760,
+      "sha256": "84557ef66b0862ae1d20747ff577abb2c506a9b2e6c77ae7f2224d646d016c92"
+    },
+    {
+      "arquivo": "results/rodada04/fontes/brasil-natural-earth.geojson",
+      "bytes": 4686,
+      "sha256": "71ea404b90b6889bf96562688c148a7501983710750e0a53647c478fb140ee56"
+    },
+    {
+      "arquivo": "results/rodada04/fontes/ls300-rhcp-915-digitalizado.csv",
+      "bytes": 3693,
+      "sha256": "b735e8be562c85bd25d704ca7cfe379dedd573c184b5282ff3c59bf04c610903"
+    },
+    {
+      "arquivo": "results/rodada04/rodada04-manifesto.json",
+      "bytes": 12244,
+      "sha256": "2857e71be088beeb1b3d31bf368aa00d44d681cc41408fe95cd327d4400eab74"
+    },
+    {
+      "arquivo": "results/rodada04/scripts/arquiteturas.py",
+      "bytes": 4796,
+      "sha256": "df778ad45dfa38b4d9703ba3d1dfdeaa393ff15e74daed658c5f582becdaaf83"
+    },
+    {
+      "arquivo": "results/rodada04/scripts/estacoes.py",
+      "bytes": 12287,
+      "sha256": "c8d83a1dcd335a54bd00bb05da2622955c66e723bab885bbdd34ad5c866bfaad"
+    },
+    {
+      "arquivo": "results/rodada04/scripts/modelo.py",
+      "bytes": 9081,
+      "sha256": "7bf0406ade17feeffe3440c106590f2526d89333ee12f6e9054e2c1e1efdff6e"
+    },
+    {
+      "arquivo": "results/rodada05/rodada05-manifesto.json",
+      "bytes": 19324,
+      "sha256": "59a753bc8f2b10ced0fc622e6c1de1d5737e367090fb94dc6cbedc7202e454b5"
+    },
+    {
+      "arquivo": "results/rodada05/rodada05-selecao.csv",
+      "bytes": 2300,
+      "sha256": "fc2b8ad894c5f66755657430db420b4c6e470a06479b2d9a0da9c577d8cba7c7"
+    },
+    {
+      "arquivo": "results/rodada05/rodada05-tráfego.csv",
+      "bytes": 8727,
+      "sha256": "014359bd5d48bdf7be6640a119c39e80c472d06984a42447b61f518396aea5d8"
+    },
+    {
+      "arquivo": "results/rodada05/scripts/grade.py",
+      "bytes": 14923,
+      "sha256": "01f8f745bb5f82752f17cec71c33a5b32b297a107bcefe26b0b1123d5a47034e"
+    },
+    {
+      "arquivo": "results/rodada05/scripts/radio.py",
+      "bytes": 6421,
+      "sha256": "75ddd351f521737235607023e750557c3ac9256d53c90af852e1bf00593b9689"
+    },
+    {
+      "arquivo": "results/rodada05/scripts/rede05.py",
+      "bytes": 13131,
+      "sha256": "32aca592f1f4c21380fda9a91851b3004ef99fd368de4a9238b4eadef931078d"
+    },
+    {
+      "arquivo": "scripts/executar.py",
+      "bytes": 10425,
+      "sha256": "ea29147c4d256a4af48f4b25277a90aa4b9be64409f16459723a61c5448cd976"
+    },
+    {
+      "arquivo": "scripts/finalistas.py",
+      "bytes": 8346,
+      "sha256": "ebcd05710977d2f8dd0acb77ba43f0019700911e32d979fe1561f0778fd8a18a"
+    },
+    {
+      "arquivo": "scripts/rede.py",
+      "bytes": 9990,
+      "sha256": "dadb86eeebe5bb4a4ae1c9e45c96756fc7c5fb16f0ad2086a7869337e0a4966e"
+    },
+    {
+      "arquivo": "simulator/orbita.py",
+      "bytes": 5746,
+      "sha256": "c74f1bdecb3b71f1915100c5597369907e064c7fce5bcfd3ab5a1eb48a25380a"
+    },
+    {
+      "arquivo": "torres-estudo-perceive-final.json",
+      "bytes": 169094,
+      "sha256": "358fdf9ad9a09e3590b0c29f01beebd9ca83ef7f41c91c2ed9f5e2bfe2049c36"
+    }
+  ],
+  "geoprocessamento": "usa o ZIP oficial dentro de dados e o arquivo CSV resultante de preparar.py"
+}

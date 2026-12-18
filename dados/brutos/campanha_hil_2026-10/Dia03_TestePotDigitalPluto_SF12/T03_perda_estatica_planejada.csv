@@ -1,0 +1,9 @@
+elapsed_s,doppler_hz,relative_path_loss_db,amplitude_scale,test_step,expected_rssi_dbm,expected_snr_db,notes
+0.000,0,0.00,1.000000000000,A_baseline,-117.00,-6.00,"Referencia: A=1, scale=8, TX2=-25 dB"
+49.999,0,0.00,1.000000000000,A_baseline,-117.00,-6.00,"Mantem baseline por 50 s"
+50.000,0,6.00,0.501187233627,B_6dB,-123.00,-12.00,"Degrau para perda extra de 6 dB"
+99.999,0,6.00,0.501187233627,B_6dB,-123.00,-12.00,"Mantem perda de 6 dB por 50 s"
+100.000,0,12.31,0.242381796455,C_12_31dB,-129.31,-18.31,"Degrau para perda extra de 12.31 dB"
+159.999,0,12.31,0.242381796455,C_12_31dB,-129.31,-18.31,"Mantem perda de 12.31 dB por 60 s"
+160.000,0,0.00,1.000000000000,D_return,-117.00,-6.00,"Retorno ao baseline"
+210.000,0,0.00,1.000000000000,D_return,-117.00,-6.00,"Mantem baseline final por 50 s"

@@ -1,0 +1,5 @@
+test_step,start_s,end_s,relative_path_loss_db,amplitude_scale,expected_rssi_dbm,gateway_rssi_total_dbm_mean,gateway_rssis_dbm_mean,expected_snr_db,gateway_snr_db_mean,snr_error_db,gateway_count,gateway_unique_f_cnt,pluto_count,pluto_rx2_during_ul_dbfs_mean,pluto_path_loss_mid_db_mean
+A_baseline,0.000,49.999,0.00,1.000000000000,-117.00,-116.000,-122.200,-6.00,-6.600,-0.600,5,5,6,-44.662,0.000
+B_6dB,50.000,99.999,6.00,0.501187233627,-123.00,-117.000,-127.600,-12.00,-11.200,0.800,5,5,4,-49.938,6.000
+C_12_31dB,100.000,159.999,12.31,0.242381796455,-129.31,-117.400,-134.200,-18.31,-18.020,0.290,5,5,6,-53.928,12.310
+D_return,160.000,210.000,0.00,1.000000000000,-117.00,-117.000,-125.400,-6.00,-8.380,-2.380,5,5,5,-44.538,0.000

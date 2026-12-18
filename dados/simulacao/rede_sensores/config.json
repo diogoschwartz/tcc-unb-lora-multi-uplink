@@ -1,0 +1,30 @@
+{
+  "versao": "climate-cerrado-1.0",
+  "periodo_utc": ["2027-01-01T00:00:00Z", "2027-01-31T00:00:00Z"],
+  "fim_exclusivo": true,
+  "origem_orbital": "Rodada 05: SSO550_N1P1 e SSO500_N3P3_R60; telemetria de referência de T1 D2",
+  "propagador": "SGP4 WGS72, sítios WGS84; efemérides a 10 s",
+  "fonte_poligono": "https://geoftp.ibge.gov.br/informacoes_ambientais/estudos_ambientais/biomas/vetores/Biomas_250mil.zip",
+  "fonte_vegetacao": "https://geoftp.ibge.gov.br/informacoes_ambientais/vegetacao/vetores/escala_250_mil/versao_2025/vege_area.zip",
+  "fontes_tecnicas": ["Moreira et al. (2025) Perceive, Tab. 4 e proposta UHF", "Bianchin et al. (2026), Catarina", "Santos et al. (2025), Aldebaran-I, Tab. 1", "AN1200.80", "WM1302", "RP002 e consolidados HIL da R05"],
+  "area_referencia_km2": 1984554,
+  "populacoes_aninhadas": [200, 3000, 20000],
+  "posicoes": "Sobol embaralhada em LAEA, segunda realização de 3000 nós",
+  "torres": {"principal":10,"sensibilidade":41,"arquivo":"dados/torres-41.csv"},
+  "semente_principal": 20261127,
+  "sementes": {"realizacao2":20261128,"incremento_replicas":7919,"incremento_evento":65537},
+  "replicas": {"triagem":100,"principal":3,"rajada":2,"periodico":2,"estresse":1,"sensibilidade":2},
+  "elevacao_geometrica_padrao_deg":10,
+  "mascara_conferencia_deg":20,
+  "radio": {"portadora_MHz":[915,401.5],"sensores_SF":[10,12],"torres_SF":12,"BW_kHz":125,"CR":"4/5","preambulo_simbolos":8,"sensor_aplicacao_B":11,"sensor_PHYPayload_B":24,"torre_aplicacao_B":50,"torre_PHYPayload_B":63,"sensor_tx_dBm":19.1,"torre_tx_dBm":22,"ganho_satelite_dBi":8,"perdas_RF_dB":3,"sens_perda_extra_sensor_dB":6,"sem_calibracao_HIL":"SF10","pontos_canais_monitorados":"três no modelo R05, oito apenas sensibilidade","capacidade_demodulacao":8,"limiar_SIR_dB_assumido":6},
+  "politica": {"periodico_segundos":86400,"validade_flag_h":48,"atividade_p":[0,0.01,0.05,0.2,1],"admissao_q":[0.1,0.25,0.5,1],"raio_evento_km":[50,150],"atividade_local":[0.5,1],"frame_sem_ACK":true},
+  "comandos": [
+    "python preparar.py",
+    "python simulacao.py validacao",
+    "python simulacao.py {principal,stress,periodico,rajada,sensibilidade} {crescimento,demonstrador}",
+    "python vegetacao.py",
+    "python verificar.py",
+    "python relatorio.py"
+  ],
+  "bibliotecas_geo": "shapely 2.2.0, pyproj 3.8.0, pyshp 3.1.9; usar numpy, pandas, numba, skyfield, sgp4 e matplotlib da instalação NEWSim"
+}
